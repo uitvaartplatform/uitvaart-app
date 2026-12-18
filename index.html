@@ -1039,7 +1039,19 @@ tick(); setInterval(tick,10000);
     }
     if(!supported()) return Promise.resolve(false);
     if(!document.body.classList.contains('app')) return Promise.resolve(false); // niet in de desktop-preview
-    return Promise.resolve(Notification.permission==='default');
+    if(Notification.permission==='default') return Promise.resolve(true);
+    // Android-app: daar staat de toestemming vaak al op 'granted' (Android 12 en ouder, of al
+    // gegeven in de systeemvraag), maar is er nog geen aanmelding bij de push-server.
+    // Dan ook het kaartje tonen; "Ja, graag" meldt direct aan zonder extra systeemvraag.
+    if(Notification.permission==='granted'){
+      return new Promise(function(klaar){
+        var t=setTimeout(function(){ klaar(false); }, 4000);
+        navigator.serviceWorker.ready.then(function(reg){ return reg.pushManager.getSubscription(); })
+          .then(function(sub){ clearTimeout(t); klaar(!sub); })
+          .catch(function(){ clearTimeout(t); klaar(false); });
+      });
+    }
+    return Promise.resolve(false);
   }
   function toonPushKaart(){
     if(document.getElementById('push-kaart')) return;
