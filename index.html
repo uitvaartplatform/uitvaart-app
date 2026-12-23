@@ -3,1081 +3,667 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Uitvaart-Platform App</title>
-<meta name="theme-color" content="#4a1942">
+<title>Uitvaart-Platform.nl</title>
+<meta name="description" content="Hét platform voor uitvaart, afscheid, rouw en nalatenschap.">
+<meta name="theme-color" content="#4A1942">
+<meta name="color-scheme" content="light">
+<meta name="format-detection" content="telephone=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Uitvaart-Platform">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Uitvaart-Platform.nl">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="letters/poppins-600.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-:root{
-  --plum:#4a1942; --plum2:#6C3D5C; --orange:#e8834a; --orange2:#c8622a;
-  --cream:#faf7f2; --cream2:#f3ece2; --ink:#2c1428; --muted:#8c7f88;
-  --line:#ece2ec; --soft:#f6eef4; --lav:#c9bcd2; --green:#eaf3ec; --greentx:#3c7a52;
-  --sans:'Poppins',sans-serif;
-}
+@font-face{font-family:Poppins;font-weight:400;font-display:swap;src:url(letters/poppins-400.woff2) format("woff2")}
+@font-face{font-family:Poppins;font-weight:500;font-display:swap;src:url(letters/poppins-500.woff2) format("woff2")}
+@font-face{font-family:Poppins;font-weight:600;font-display:swap;src:url(letters/poppins-600.woff2) format("woff2")}
+:root{--paars:#4A1942;--oranje:#E8834A;--grond:#F4F1EA;--lila:#F3ECF2;--licht:#F8F4F7;--perzik:#FDE5D6;--tekst:#3A2636;--rustig:#6E5B69}
 *{box-sizing:border-box;margin:0;padding:0}
-a,button{color:inherit}
-html,body{height:100%}
-body{font-family:var(--sans); color:var(--ink); -webkit-font-smoothing:antialiased;
-  background:radial-gradient(120% 80% at 80% 0%, #efe2ee 0%, transparent 55%), linear-gradient(150deg,#f3ecf2,#efe7e0);
-  min-height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:26px 16px}
-.cap{text-align:center; color:#6b5d68; margin-bottom:14px}
-.cap .pill{display:inline-block; background:#fff; border:1px solid #e6dbe6; color:var(--plum2); font-size:.72rem; font-weight:600; padding:5px 12px; border-radius:20px; letter-spacing:.4px; margin-bottom:8px}
-.cap p{font-size:.86rem} .cap b{color:var(--plum)}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--grond);color-scheme:light}
+body{font-family:Poppins,system-ui,sans-serif;font-size:1rem;line-height:1.5;color:var(--tekst);background:var(--grond);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;
+  min-height:100vh;padding:calc(12px + env(safe-area-inset-top)) env(safe-area-inset-right) calc(100px + env(safe-area-inset-bottom)) env(safe-area-inset-left)}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+button{border:0;background:none;cursor:pointer;text-align:left}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--oranje);outline-offset:2px}
+h1:focus{outline:none}
+.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none;display:block}
+.alleen-voorlezen{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
-.phone{position:relative; width:392px; height:min(848px,92vh); background:#160b14; border-radius:52px; padding:13px; box-shadow:0 40px 90px rgba(40,12,36,.4); flex:none}
-.screen{position:relative; width:100%; height:100%; background:var(--cream); border-radius:40px; overflow:hidden; display:flex; flex-direction:column}
-.island{position:absolute; top:9px; left:50%; transform:translateX(-50%); width:108px; height:30px; background:#160b14; border-radius:18px; z-index:80}
-.status{height:46px; flex:none; display:flex; align-items:flex-end; justify-content:space-between; padding:0 26px 5px; font-size:.78rem; font-weight:600; z-index:50}
-.status .r{display:flex; gap:6px; align-items:center}
-.status svg{width:16px;height:16px}
+/* schermen */
+.scherm{max-width:560px;margin:0 auto;padding:0 18px}
+.scherm.in{animation:in .22s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h1.kop1{font-size:1.625rem;font-weight:600;line-height:1.2;letter-spacing:-.02em;color:var(--paars);padding-top:10px}
+.sub{color:var(--rustig);font-size:.9375rem;margin:4px 0 16px}
+h2{font-size:1.0625rem;font-weight:600;line-height:1.3;color:var(--paars);margin:24px 2px 11px}
+.koprij{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 2px 5px}
+.koprij h2{margin:0}
+.koprij a{display:flex;align-items:center;gap:3px;min-height:44px;font-size:.9375rem;font-weight:600;color:var(--paars)}
+.koprij .i{width:17px;height:17px;color:var(--oranje)}
 
-.body{position:relative; flex:1; min-height:0}
-.scr{position:absolute; inset:0; overflow-y:auto; overflow-x:hidden; display:none; -webkit-overflow-scrolling:touch}
-.scr.on{display:block; animation:fade .28s ease}
-@keyframes fade{from{opacity:0; transform:translateY(6px)}to{opacity:1; transform:none}}
-.scr::-webkit-scrollbar{width:0}
-.pad{padding:18px 16px 26px}
+/* bovenbalk op Start */
+.kop{display:flex;align-items:center;gap:9px;height:62px;margin:0 -6px 14px;padding:0 9px;border-radius:22px;background:var(--paars);color:#fff}
+.kop .logo{width:44px;height:44px;border-radius:14px;background:#fff;color:var(--paars);display:grid;place-items:center;margin-right:auto}
+.kop .logo svg{width:31px}
+.kop a,.kop button{width:44px;height:44px;border-radius:50%;background:#fff;color:var(--paars);display:grid;place-items:center}
+.kop .account{background:var(--oranje);color:#fff}
+.kop .i{width:20px;height:20px}
 
-.hd{position:sticky; top:0; z-index:20; background:linear-gradient(135deg,var(--plum),var(--plum2)); color:#fff; padding:16px 16px 17px; border-radius:0 0 22px 22px}
-.hd .hrow{display:flex; align-items:center; gap:11px}
-.hd .bf{width:28px; color:#fff; flex:none}
-.hd h1{font-size:1.12rem; font-weight:600}
-.hd .sub{font-size:.8rem; color:rgba(255,255,255,.78); margin-top:3px; font-weight:300; line-height:1.4}
-.hd .menu{margin-left:auto; width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.16);border:none;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;flex:none}
-.hd .menu svg{width:20px;height:20px}
-.hd.simple{display:flex; align-items:center; gap:11px}
-.back{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.16);border:none;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;flex:none}
-.back svg{width:18px;height:18px}
+/* paars blok */
+.blok{position:relative;overflow:hidden;border-radius:22px;padding:20px 18px;background:var(--paars);color:#fff}
+.blok h2{margin:0;color:#fff;font-size:1.1875rem}
+.blok p{max-width:30em;margin:6px 0 15px;color:#F0DDE9;font-size:.9375rem}
+.blok .vlinder{position:absolute;right:-14px;bottom:-18px;width:130px;opacity:.13;pointer-events:none}
+.knop{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 22px;border-radius:24px;background:var(--oranje);color:#fff;font-size:1.0625rem;font-weight:600;line-height:1.25;text-align:center}
+.knop:active{opacity:.85}
 
-.tile{background:#fff; border:1px solid var(--line); border-radius:18px; padding:15px; cursor:pointer; transition:transform .15s, box-shadow .15s; text-align:left; width:100%}
-.tile:hover{transform:translateY(-2px); box-shadow:0 10px 22px rgba(74,25,66,.08)}
-.tile .ic{width:42px;height:42px;border-radius:13px;background:var(--soft);display:flex;align-items:center;justify-content:center;color:var(--plum);margin-bottom:10px}
-.tile .ic svg{width:22px;height:22px}
-.tile h3{font-size:.92rem;font-weight:600;color:var(--plum)}
-.tile p{font-size:.74rem;color:var(--muted);margin-top:3px;line-height:1.4}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:11px}
-.sect-t{font-size:.72rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--plum2);margin:24px 2px 12px;display:flex;align-items:center;justify-content:space-between}
-.sect-t a{color:var(--orange);font-weight:600;font-size:.74rem;cursor:pointer;text-transform:none;letter-spacing:0}
+/* situaties */
+.sit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.sit button{display:flex;flex-direction:column;border-radius:18px;overflow:hidden;background:#fff;color:var(--paars)}
+.sit img{display:block;width:100%;height:80px;object-fit:cover}
+.sit span{flex:1;width:100%;display:grid;place-items:center;padding:9px 5px 11px;font-size:.84375rem;font-weight:600;line-height:1.3;text-align:center}
+.sit [aria-expanded="true"]{box-shadow:0 0 0 2.5px var(--oranje)}
+.vak{padding:0 14px 14px}
+.los{margin-top:12px;padding:12px 14px 14px;border-radius:22px;background:#fff}
+.tk{margin:14px 4px 0;font-size:.9375rem;font-weight:600;line-height:1.4;color:var(--paars)}
+.los>.tk:first-child{margin-top:2px;font-size:1rem}
+.vak .uitleg{margin:2px 4px 4px;font-size:.875rem;color:var(--rustig)}
+.rg{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;margin-top:7px;padding:10px 12px 10px 16px;border-radius:13px;background:var(--licht);color:var(--paars);font-size:.9375rem;font-weight:500;line-height:1.35}
+.rg>span{flex:1;min-width:0;overflow-wrap:break-word}
+.rg small{display:block;margin-top:1px;font-size:.8125rem;font-weight:400;color:var(--rustig)}
+.rg .i{width:18px;height:18px;color:var(--oranje)}
+.rg:active,.dir>*:active{background:#FBD3BB}
+.rg[aria-expanded="true"] .i,.rij [aria-expanded="true"] .pj{transform:rotate(180deg)}
 
-.row{display:flex;align-items:center;gap:13px;background:#fff;border:1px solid var(--line);border-radius:15px;padding:13px 14px;margin-bottom:9px;cursor:pointer;transition:background .15s;width:100%;text-align:left}
-.row:hover{background:var(--soft)}
-.row .ic{width:40px;height:40px;border-radius:12px;background:var(--soft);display:flex;align-items:center;justify-content:center;color:var(--plum);flex:none}
-.row .ic svg{width:20px;height:20px}
-.row .tx{flex:1;min-width:0}
-.row .tx h3{font-size:.9rem;font-weight:600;color:var(--plum)}
-.row .tx p{font-size:.74rem;color:var(--muted);margin-top:2px;line-height:1.35}
-.row .ext{color:#c4b6c2;flex:none}
-.row .ext svg{width:17px;height:17px}
-.intro{font-size:.84rem;color:var(--muted);line-height:1.55;margin-bottom:14px}
+/* snelknoppen */
+.dir{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dir>*{display:flex;align-items:center;gap:10px;min-height:58px;padding:8px 12px;border-radius:16px;background:var(--perzik);color:var(--paars);font-size:.875rem;font-weight:600;line-height:1.3}
+.dir span{overflow-wrap:break-word}
+.dir .i{color:var(--oranje)}
+.wit{margin-top:12px}.wit>*{background:#fff;font-size:.9375rem;padding-left:16px}
+.wit [aria-expanded="true"]{box-shadow:0 0 0 2.5px var(--oranje)}
 
-/* artikelen */
-.artcard{display:block;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-bottom:13px;cursor:pointer;text-decoration:none;color:inherit}
-.artcard .img{height:128px;background:var(--cream2) center/cover no-repeat;position:relative}
-.artcard .cat{position:absolute;top:10px;left:10px;background:rgba(74,25,66,.9);color:#fff;font-size:.64rem;font-weight:600;padding:4px 10px;border-radius:20px;letter-spacing:.2px}
-.artcard .c{padding:13px 15px 15px}
-.artcard h3{font-size:.92rem;font-weight:600;line-height:1.35}
-.artcard .date{font-size:.7rem;color:var(--muted);margin-top:6px}
-.hscroll{display:flex;gap:12px;overflow-x:auto;margin:0 -16px;padding:0 16px 4px}
-.hscroll::-webkit-scrollbar{height:0}
-.hscroll .artcard{flex:none;width:230px;margin-bottom:4px}
+/* lijsten */
+.rij{background:#fff;border-radius:22px;overflow:hidden}
+.rij>*+*{box-shadow:inset 0 1px 0 var(--lila)}
+.regel{display:flex;align-items:center;gap:13px;width:100%;min-height:58px;padding:8px 16px;font-size:1rem;font-weight:500;line-height:1.3;color:var(--paars)}
+.regel>span:not([class]){flex:1;min-width:0;overflow-wrap:break-word}
+.regel.vet{font-weight:600}
+a.regel:active,button.regel:active{background:var(--perzik)}
+.ic{width:36px;height:36px;border-radius:12px;background:var(--lila);color:var(--paars);display:grid;place-items:center;flex:none}
+.ic .i{width:19px;height:19px}
+[aria-expanded="true"]>.ic{background:var(--oranje);color:#fff}
+.pj{margin-left:auto;color:var(--oranje);transition:transform .2s;flex:none}
+.pj .i{width:17px;height:17px}
+.az .regel{min-height:50px}
+.az em{width:1.3em;flex:none;font-style:normal;font-size:1.0625rem;font-weight:600;color:var(--oranje)}
+.leeg{padding:16px;color:var(--rustig);font-size:.9375rem}
 
-/* product cards */
-.prod{display:flex;gap:14px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:15px;margin-bottom:13px}
-.prod .bk{width:64px;height:84px;border-radius:8px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;box-shadow:4px 4px 0 #e7d9e5}
-.prod.tpg .bk{background:linear-gradient(135deg,var(--plum),var(--plum2))}
-.prod.ui .bk{background:linear-gradient(135deg,var(--orange),var(--orange2))}
-.prod .bk svg{width:28px;height:28px}
-.prod .bk{position:relative;overflow:hidden;height:90px}
-.prod .bk img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.prod .c{flex:1;min-width:0}
-.prod h3{font-size:.96rem;font-weight:600}
-.prod .pr{font-size:.8rem;font-weight:700;color:var(--orange2);margin:3px 0 6px}
-.prod p{font-size:.74rem;color:var(--muted);line-height:1.45;margin-bottom:10px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;background:linear-gradient(135deg,var(--orange),var(--orange2));color:#fff;border:none;font-family:var(--sans);font-weight:600;font-size:.82rem;padding:10px 18px;border-radius:24px;cursor:pointer;text-decoration:none;box-shadow:0 6px 16px rgba(200,98,42,.25)}
-.btn.wide{width:100%}
-.btn svg{width:15px;height:15px}
+/* zoeken */
+.zoek{position:relative}
+.zoek .i{position:absolute;left:16px;top:16px;color:var(--oranje);pointer-events:none}
+.zoek input{width:100%;height:54px;border:0;border-radius:18px;padding:0 17px 0 49px;background:#fff;color:var(--tekst);font-size:max(16px,1rem);-webkit-appearance:none;appearance:none}
+.zoek input::placeholder{color:var(--rustig);opacity:1}
+.zoek input:focus{outline:3px solid var(--oranje)}
+.zoek input::-webkit-search-cancel-button{-webkit-appearance:none}
 
-/* B2B card */
-.b2b{background:linear-gradient(140deg,var(--plum),var(--plum2));color:#fff;border-radius:20px;padding:20px;position:relative;overflow:hidden;margin-bottom:13px}
-.b2b .bfwm{position:absolute;right:-16px;bottom:-20px;width:110px;color:#fff;opacity:.1}
-.b2b h3{font-size:1.05rem;font-weight:600;position:relative}
-.b2b p{font-size:.8rem;color:rgba(255,255,255,.82);line-height:1.5;margin:8px 0 14px;font-weight:300;position:relative}
+/* nieuws */
+.groot{display:block;background:#fff;border-radius:22px;overflow:hidden;color:var(--paars)}
+.groot img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--lila)}
+.groot b,.klein b,.kaart b{display:block;font-weight:600;line-height:1.35}
+.groot b{font-size:1.0625rem}
+.groot span{display:block;padding:13px 16px 15px}
+time{display:block;margin-top:3px;font-size:.8125rem;font-weight:400;color:var(--rustig)}
+.klein{display:flex;align-items:center;gap:13px;padding:10px 14px 10px 10px;color:var(--paars);font-size:.9375rem}
+.klein img{width:84px;height:64px;border-radius:14px;object-fit:cover;flex:none;background:var(--lila)}
+.klein span{min-width:0;overflow-wrap:break-word}
+.onder{margin-top:10px}
+.schuif{display:flex;gap:12px;overflow-x:auto;margin:0 -18px;padding:0 18px 4px;scroll-snap-type:x proximity;scroll-padding:18px;scrollbar-width:none}
+.schuif::-webkit-scrollbar{display:none}
+.kaart{flex:none;width:230px;background:#fff;border-radius:18px;overflow:hidden;color:var(--paars);font-size:.9375rem;scroll-snap-align:start}
+.kaart img{display:block;width:100%;height:130px;object-fit:cover;background:var(--lila)}
+.kaart b{padding:12px 14px 14px}
+.stil{background:#fff;border-radius:22px;padding:18px;color:var(--rustig);font-size:.9375rem}
 
-/* categorie grid */
-.cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-.catbtn{background:#fff;border:1px solid var(--line);border-radius:13px;padding:12px 13px;cursor:pointer;font-family:var(--sans);font-size:.8rem;font-weight:500;color:var(--ink);text-align:left;display:flex;align-items:center;gap:9px;transition:background .15s,transform .15s,box-shadow .15s;text-decoration:none;min-width:0;overflow-wrap:anywhere}
-.catbtn:hover{background:var(--soft)}
-.catbtn .d{width:7px;height:7px;border-radius:50%;background:var(--orange);flex:none}
-.searchbar{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 15px;margin-bottom:14px;color:var(--muted)}
-.searchbar svg{width:18px;height:18px;flex:none}.searchbar span{font-size:.85rem}
-/* artikelen blader-menu */
-.acats{display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:8px;margin-bottom:8px}
-.acats::-webkit-scrollbar{display:none}
-.achip{flex:none;background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:7px 14px;font-size:.8rem;font-weight:600;color:var(--plum);cursor:pointer;white-space:nowrap}
-.achip:hover{border-color:var(--plum2)}
-.alist{margin:2px 0 18px}
-.acard{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:14px;cursor:pointer;font-family:var(--sans);padding:0;-webkit-tap-highlight-color:transparent}
-.acard:active{transform:scale(.99)}
-.acard .aimg{position:relative;height:185px;background:var(--soft)}
-.acard .aimg img{width:100%;height:100%;object-fit:cover;display:block}
-.acard .acat{position:absolute;top:11px;left:11px;background:var(--orange);color:#fff;font-size:.64rem;font-weight:700;padding:4px 10px;border-radius:20px;text-transform:uppercase;letter-spacing:.04em}
-.acard .abody{padding:13px 15px 15px}
-.acard .abody h3{font-size:1rem;line-height:1.3;color:var(--plum);margin:0 0 6px;font-weight:600}
-.acard .abody .ad{font-size:.76rem;color:var(--muted)}
-@media (min-width:700px){ body.app .alist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px} body.app .acard{margin-bottom:0} }
-/* tekstgrootte-knoppen in het menu */
-.menu-tools{padding:14px 18px 8px;border-top:1px solid var(--line);margin-top:4px}
-.mt-lbl{font-size:.66rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--plum2);margin-bottom:10px}
-.ts-opts{display:flex;gap:8px}
-.ts-btn{flex:1;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:9px 0;cursor:pointer;font-family:var(--sans);font-weight:700;color:var(--plum);line-height:1}
-.ts-btn.act{border-color:var(--orange);background:#fff8f3;color:var(--orange2)}
+/* uitgaves */
+.uitg{display:grid;gap:12px}
+.boek{display:flex;gap:16px;background:#fff;border-radius:22px;padding:16px;color:var(--paars)}
+.boek img{width:88px;height:auto;align-self:flex-start;border-radius:8px;flex:none}
+.boek div{min-width:0}
+.boek h3{font-size:1.0625rem;font-weight:600;line-height:1.3}
+.boek small{display:block;font-size:.875rem;font-weight:500;color:var(--rustig)}
+.boek p{margin:6px 0 12px;font-size:.875rem;color:var(--tekst)}
+.boek .knop{padding:8px 18px;min-height:46px;font-size:1rem}
+.voet{margin:22px 0 4px;padding:16px;border-radius:22px;background:#fff;text-align:center;font-size:.8125rem;color:var(--rustig)}
+.voet b{font-weight:600;color:var(--paars)}
 
-.trust{display:flex;gap:9px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:.76rem;color:#5f5360;line-height:1.4;margin-top:6px;cursor:pointer;text-decoration:none}
-.trust svg{width:20px;height:20px;color:var(--plum2);flex:none}
-.foot{text-align:center;font-size:.68rem;color:#a99ca6;margin-top:22px;line-height:1.5}
+/* instellingen */
+.schakel{position:relative;width:52px;height:32px;border-radius:16px;background:#CDBFCA;flex:none;transition:background .15s}
+.schakel::after{content:"";position:absolute;left:4px;top:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .15s}
+[aria-checked="true"]>.schakel{background:var(--oranje)}
+[aria-checked="true"]>.schakel::after{transform:translateX(20px)}
+.tg{flex-wrap:wrap}.regel.tg>span:not([class]){flex:1 0 auto}
+.maten{display:flex;gap:7px;margin-left:auto}
+.maten button{width:46px;height:44px;border-radius:13px;background:var(--lila);color:var(--paars);display:grid;place-items:center;font-weight:600;line-height:1}
+.maten [aria-pressed="true"]{background:var(--oranje);color:#fff}
+.hulp{padding:0 16px 14px 65px;font-size:.875rem;color:var(--rustig)}
 
-/* MENU overlay */
-.ov{position:absolute;inset:0;z-index:90;display:none}
-.ov.on{display:block}
-.ov .bgd{position:absolute;inset:0;background:rgba(30,10,28,.45);animation:fade .2s}
-.ov .panel{position:absolute;top:0;right:0;bottom:0;width:80%;max-width:300px;background:var(--cream);box-shadow:-10px 0 40px rgba(0,0,0,.2);overflow-y:auto;animation:slidein .26s ease;display:flex;flex-direction:column}
-@keyframes slidein{from{transform:translateX(100%)}to{transform:none}}
-.ov .mh{background:linear-gradient(135deg,var(--plum),var(--plum2));color:#fff;padding:18px 18px 16px;display:flex;align-items:center;gap:11px}
-.ov .mh .bf{width:30px;color:#fff}
-.ov .mh h2{font-size:1rem;font-weight:600}
-.ov .mh .x{margin-left:auto;background:rgba(255,255,255,.16);border:none;color:#fff;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:1rem}
-.ov .ml{padding:8px 0}
-.mitem{display:flex;align-items:center;gap:13px;padding:13px 18px;cursor:pointer;width:100%;background:none;border:none;font-family:var(--sans);font-size:.92rem;font-weight:500;color:var(--ink);text-align:left}
-.mitem:hover{background:var(--soft)}
-.mitem .ic{width:34px;height:34px;border-radius:10px;background:var(--soft);display:flex;align-items:center;justify-content:center;color:var(--plum);flex:none}
-.mitem .ic svg{width:18px;height:18px}
+/* balk onderaan */
+.balk{position:fixed;z-index:50;left:calc(12px + env(safe-area-inset-left));right:calc(12px + env(safe-area-inset-right));bottom:calc(10px + env(safe-area-inset-bottom));max-width:520px;height:66px;margin:0 auto;border-radius:24px;background:var(--paars);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));box-shadow:0 10px 30px rgba(38,9,31,.38);transition:transform .26s cubic-bezier(.2,.85,.2,1)}
+.balk>*{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;border-radius:20px;font-size:min(.75rem,14px);font-weight:500;line-height:1.3;color:#E9D3E1}
+.balk [aria-current]{color:#fff}
+.balk [aria-current] .i{color:#F6B48C}
+.balk .menu i{width:48px;height:48px;border-radius:17px;background:var(--oranje);color:#fff;display:grid;place-items:center}
+.balk .menu .i{width:24px;height:24px}
+.weg .balk:not(:focus-within){transform:translateY(calc(130% + env(safe-area-inset-bottom)))}
 
-.nav{flex:none;display:flex;background:#fff;border-top:1px solid var(--line);padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:40}
-.nav-item{flex:1;background:none;border:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px;color:#b3a6b1;font-family:var(--sans);font-size:.64rem;font-weight:600}
-.nav-item svg{width:22px;height:22px}
-.nav-item.act{color:var(--plum)}
-.nav-item.act .nic{background:var(--soft)}
-.nic{width:44px;height:27px;border-radius:14px;display:flex;align-items:center;justify-content:center;transition:background .15s}
+/* venster: meldingen en geen internet */
+.sluier{position:fixed;inset:0;z-index:100;display:flex;align-items:flex-end;justify-content:center;padding:16px;padding-bottom:calc(16px + env(safe-area-inset-bottom));background:rgba(47,14,42,.45)}
+.venster{width:100%;max-width:440px;max-height:100%;overflow-y:auto;padding:22px 20px 20px;border-radius:24px;background:#fff}
+.venster h2{margin:12px 0 0;font-size:1.125rem}
+.venster p{margin:6px 0 0;color:var(--tekst);font-size:.9375rem}
+.venster .knoppen{display:flex;gap:10px;margin-top:18px}
+.venster .knoppen>*{flex:1;min-height:50px;border-radius:25px;text-align:center;font-weight:600;padding:8px 12px}
+.venster .later{background:var(--lila);color:var(--paars)}
 
-/* in-app calculator */
-.cc-step{margin-bottom:16px}
-.cc-lbl{display:flex;align-items:center;gap:8px;font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--plum2);margin:2px 2px 10px}
-.cc-lbl .num{width:18px;height:18px;border-radius:50%;background:var(--plum);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.62rem}
-.cc-opts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
-.cc-opt{background:#fff;border:1.5px solid var(--line);border-radius:15px;padding:13px 6px;cursor:pointer;text-align:center;transition:all .15s;font-family:var(--sans)}
-.cc-opt.act{border-color:var(--orange);background:#fff8f3;box-shadow:0 4px 14px rgba(232,131,74,.14)}
-.cc-opt .ic{font-size:1.35rem;line-height:1}
-.cc-opt .nm{font-size:.75rem;font-weight:600;margin-top:5px;color:var(--ink)}
-.cc-sel{width:100%;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:13px 14px;font-family:var(--sans);font-size:.9rem;font-weight:500;color:var(--ink)}
-.cc-slid{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
-.cc-slid .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;font-size:.8rem;color:var(--muted);font-weight:500}
-.cc-slid .v{background:#fff3ec;color:var(--orange2);font-weight:700;font-size:.95rem;padding:4px 14px;border-radius:10px}
-.cc-slid input{width:100%;-webkit-appearance:none;height:6px;border-radius:5px;background:var(--cream2);outline:none}
-.cc-slid input::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--orange);cursor:pointer;box-shadow:0 2px 8px rgba(200,98,42,.4)}
-.cc-slid input::-moz-range-thumb{width:22px;height:22px;border:none;border-radius:50%;background:var(--orange);cursor:pointer}
-.cc-total{background:linear-gradient(140deg,var(--plum),var(--plum2));color:#fff;border-radius:20px;padding:20px;margin:6px 0 14px}
-.cc-total .l{font-size:.64rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.7)}
-.cc-total .big{font-size:2.4rem;font-weight:700;color:var(--orange);margin:5px 0 4px;letter-spacing:-1px}
-.cc-total .s{font-size:.82rem;color:rgba(255,255,255,.85);font-weight:300}
-.cc-dgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
-.cc-db{background:#fff;border:1px solid var(--line);border-radius:15px;padding:13px 14px}
-.cc-db .l{font-size:.62rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--plum2)}
-.cc-db .v{font-size:1.25rem;font-weight:700;margin:3px 0}
-.cc-db .s{font-size:.64rem;color:var(--muted);line-height:1.3}
-.cc-verd{background:#fff;border:1px solid var(--line);border-radius:16px;padding:4px 16px 10px}
-.cc-vt{font-size:.62rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--plum2);padding:12px 0 4px}
-.cc-rij{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}
-.cc-rij:last-child{border-bottom:none}
-.cc-rij .n{font-size:.84rem;font-weight:500}
-.cc-rij .n .tag{background:#fbe7da;color:var(--orange2);font-size:.56rem;font-weight:700;padding:2px 6px;border-radius:6px;margin-left:6px;vertical-align:middle}
-.cc-rij .w{font-size:.86rem;font-weight:700;white-space:nowrap}
-.cc-rij.tot{border-top:2px solid var(--plum);margin-top:2px;padding-top:13px}
-.cc-rij.tot .n{font-weight:700;color:var(--plum)}
-.cc-rij.tot .w{color:var(--orange2);font-size:1.05rem}
-
-/* carrousel nieuwste artikelen */
-.carousel{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#fff;box-shadow:0 6px 18px rgba(74,25,66,.05)}
-.car-track{display:flex;transition:transform .5s ease}
-.car-slide{min-width:100%;position:relative;cursor:pointer}
-.car-imgwrap{position:relative;height:210px;overflow:hidden;background:var(--cream2)}
-.car-img{width:100%;height:100%;object-fit:cover;display:block}
-.car-shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(44,20,40,.92) 0%,rgba(44,20,40,.35) 45%,transparent 75%)}
-.car-cat{position:absolute;top:12px;left:12px;background:rgba(232,131,74,.95);color:#fff;font-size:.62rem;font-weight:700;letter-spacing:.3px;padding:4px 10px;border-radius:20px;text-transform:uppercase}
-.car-txt{position:absolute;left:0;right:0;bottom:0;padding:14px 16px;color:#fff}
-.car-txt h3{font-size:.96rem;font-weight:600;line-height:1.3;margin-bottom:5px;text-shadow:0 1px 6px rgba(0,0,0,.35)}
-.car-txt .d{font-size:.72rem;color:rgba(255,255,255,.85)}
-.car-dots{display:flex;justify-content:center;gap:7px;padding:12px 0 13px;background:#fff}
-.car-dot{width:7px;height:7px;border-radius:50%;background:#dcd0da;border:none;cursor:pointer;padding:0;transition:background .2s,width .2s}
-.car-dot.act{background:var(--orange);width:20px;border-radius:4px}
-.footlinks{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:24px;font-size:.78rem}
-.footlinks a{color:var(--plum2);font-weight:600;cursor:pointer}
-.footlinks span{color:#c9bcc8}
-
-/* sectie-subkop binnen hubs */
-.sub-t{font-size:.72rem;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--plum2);margin:24px 4px 8px;padding-top:16px;border-top:1px solid var(--line)}
-/* prominente tool-knop binnen een hub */
-.hub-cta{display:flex;align-items:center;gap:12px;width:100%;border:none;cursor:pointer;font-family:var(--sans);text-align:left;color:#fff;background:linear-gradient(135deg,var(--orange) 0%,var(--orange2) 100%);border-radius:15px;padding:15px 17px;box-shadow:0 6px 18px rgba(200,98,42,.28);position:relative;overflow:hidden;transition:transform .15s,box-shadow .15s;margin-bottom:10px}
-.hub-cta:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(200,98,42,.42)}
-.hub-cta:active{transform:scale(.98)}
-.hub-cta .hci{width:34px;height:34px;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.22);border-radius:10px}
-.hub-cta .hci svg{width:18px;height:18px}
-.hub-cta .hcl{flex:1;font-size:.96rem;font-weight:600}
-.hub-cta .hca{font-size:1.15rem;transition:transform .2s}
-.hub-cta:hover .hca{transform:translateX(4px)}
-
-/* knipperend nieuw-lampje */
-.livebadge{display:inline-flex;align-items:center;gap:5px;background:#fbe7da;color:var(--orange2);font-size:.56rem;font-weight:800;padding:3px 8px;border-radius:20px;letter-spacing:.5px;text-transform:uppercase;vertical-align:middle;margin-left:5px}
-.livedot{width:6px;height:6px;border-radius:50%;background:var(--orange);animation:livepulse 1.6s ease-in-out infinite}
-@keyframes livepulse{0%{box-shadow:0 0 0 0 rgba(232,131,74,.55)}70%{box-shadow:0 0 0 6px rgba(232,131,74,0)}100%{box-shadow:0 0 0 0 rgba(232,131,74,0)}}
-
-/* entree-animatie per scherm (rustig en gestaffeld) */
-@keyframes upIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
-.scr.on .pad>*{animation:upIn .5s cubic-bezier(.22,1,.36,1) both}
-.scr.on .pad>*:nth-child(1){animation-delay:.02s}
-.scr.on .pad>*:nth-child(2){animation-delay:.07s}
-.scr.on .pad>*:nth-child(3){animation-delay:.12s}
-.scr.on .pad>*:nth-child(4){animation-delay:.17s}
-.scr.on .pad>*:nth-child(5){animation-delay:.22s}
-.scr.on .pad>*:nth-child(6){animation-delay:.27s}
-.scr.on .pad>*:nth-child(7){animation-delay:.32s}
-.scr.on .pad>*:nth-child(n+8){animation-delay:.36s}
-
-/* zachte glans over oranje knoppen */
-.btn,.hub-cta{position:relative;overflow:hidden}
-.btn::after,.hub-cta::after{content:'';position:absolute;top:0;left:-70%;width:45%;height:100%;background:linear-gradient(120deg,transparent,rgba(255,255,255,.4),transparent);transform:skewX(-20deg);animation:shine 5s ease-in-out infinite;pointer-events:none}
-@keyframes shine{0%,55%{left:-70%}78%{left:130%}100%{left:130%}}
-.btn:active{transform:scale(.97)}
-
-/* tegels, rijen en categorieen: zachte hover en druk */
-.tile,.row{transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}
-.tile:active,.row:active,.catbtn:active,.artcard:active{transform:scale(.98)}
-.catbtn:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(74,25,66,.08);border-color:var(--orange)}
-
-/* carrousel: zachte beeldzoom */
-.car-img{transition:transform 6s ease}
-.carousel:hover .car-img{transform:scale(1.05)}
-.car-slide:active{opacity:.92}
-
-/* onderbalk: actief-pop */
-.nav-item.act .nic{animation:navpop .35s cubic-bezier(.34,1.56,.64,1)}
-@keyframes navpop{0%{transform:scale(.7)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
-
-@media (prefers-reduced-motion: reduce){
- .scr.on .pad>*{animation:none!important}
- .btn::after,.hub-cta::after{display:none}
- .livedot,.nav-item.act .nic{animation:none}
- .carousel:hover .car-img{transform:none}
+@media (max-width:374px){
+  .scherm{padding:0 14px}.schuif{margin:0 -14px;padding:0 14px 4px}
+  .dir>*{font-size:.8125rem;gap:8px;padding:8px 10px}.dir .i{width:20px;height:20px}
+  .sit span{font-size:.78125rem}.regel{gap:10px;padding:8px 12px}.maten{gap:5px}.maten button{width:44px}
+  .boek img{width:72px}
 }
-
-#scr-tool{flex-direction:column; overflow:hidden}
-#scr-tool.on{display:flex}
-.toolwrap{flex:1; min-height:0; background:#fff}
-.toolwrap iframe{width:100%; height:100%; border:0; display:block}
-
-@media (max-width:460px){
-  body{padding:0;background:var(--cream)}
-  .cap{display:none}
-  .phone{width:100%;height:100%;border-radius:0;padding:0;box-shadow:none}
-  .screen{border-radius:0}
-  .island{display:none}
-  .status{height:env(safe-area-inset-top,18px);padding-bottom:0}
-  .status>*{visibility:hidden}
-}
-
-/* ===== APP-MODUS: schermvullend op een echt toestel (telefoon EN iPad/tablet) =====
-   Wordt geactiveerd via de body-class .app (native app, geinstalleerde PWA of
-   aanraakscherm) en via pointer:coarse als vangnet. Zo verschijnt de
-   telefoon-maquette alleen nog als preview in een desktopbrowser. */
-body.app{padding:0;background:var(--cream);display:block;min-height:100vh;min-height:100dvh}
-body.app .cap{display:none}
-body.app .phone{width:100%;height:100vh;height:100dvh;border-radius:0;padding:0;box-shadow:none}
-body.app .screen{border-radius:0}
-body.app .island{display:none}
-body.app .status{height:env(safe-area-inset-top,0);min-height:0;padding-bottom:0}
-/* Op een echt toestel toont de telefoon zelf de tijd en batterij: de nagebootste
-   statusbalk blijft hooguit een lege veilige-zone-ruimte. In de native iOS-app
-   (contentInset "always") houdt iOS die ruimte al zelf vrij, dus daar helemaal weg. */
-body.app .status>*{visibility:hidden}
-body.native .status{display:none}
-
-@media (pointer:coarse) and (min-width:461px){
-  body{padding:0;background:var(--cream);display:block}
-  .cap{display:none}
-  .phone{width:100%;height:100vh;height:100dvh;border-radius:0;padding:0;box-shadow:none}
-  .screen{border-radius:0}
-  .island{display:none}
-  .status{height:env(safe-area-inset-top,0);min-height:0;padding-bottom:0}
-  .status>*{visibility:hidden}
-}
-
-/* ===== iPad / tablet-opmaak: de bredere ruimte netjes benutten =====
-   Gecentreerde leeskolom + meer kolommen in de roosters, zodat het een echte
-   iPad-app wordt in plaats van een uitgerekte telefoon. */
+@media (max-width:339px){.dir>*{font-size:.75rem;gap:7px;padding:8px}.dir .i{width:18px;height:18px}.sit span{font-size:.75rem}}
+/* bij grote letters: minder naast elkaar, zodat woorden heel blijven */
+.groot-3 .dir{grid-template-columns:1fr}
+@media (max-width:389px){.groot-2 .dir{grid-template-columns:1fr}}
+.groot-3 .sit,.groot-2 .sit{gap:8px}
+@media (max-width:480px){.groot-3 .sit{grid-template-columns:1fr}.groot-3 .sit button{flex-direction:row;align-items:center}.groot-3 .sit img{width:104px;height:72px}.groot-3 .sit span{padding:10px 14px;place-items:center start;text-align:left}
+  .groot-3 .boek{flex-direction:column}}
+@media (max-width:374px){.groot-2 .sit{grid-template-columns:1fr}.groot-2 .sit button{flex-direction:row;align-items:center}.groot-2 .sit img{width:104px;height:72px}.groot-2 .sit span{padding:10px 14px;place-items:center start;text-align:left}}
 @media (min-width:700px){
-  body.app .pad{max-width:760px;margin-left:auto;margin-right:auto;padding-left:24px;padding-right:24px;padding-bottom:34px}
-  /* kop- en navigatie-inhoud op dezelfde kolombreedte uitlijnen */
-  body.app .hd{padding-left:max(16px,calc((100% - 760px)/2 + 4px));padding-right:max(16px,calc((100% - 760px)/2 + 4px))}
-  body.app .nav{padding-left:max(4px,calc((100% - 620px)/2));padding-right:max(4px,calc((100% - 620px)/2))}
-  /* roosters: meer kolommen */
-  body.app .grid2{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-  body.app .cats{grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
-  body.app .cc-dgrid{grid-template-columns:repeat(4,minmax(0,1fr))}
-  /* beelden mogen groter in de bredere kolom */
-  body.app .car-imgwrap{height:300px}
-  body.app .artcard .img{height:160px}
-  body.app .hscroll .artcard{width:260px}
-  /* productkaarten naast elkaar */
-  body.app #scr-home .prod,body.app #scr-uitgaves .prod{display:inline-flex;width:calc(50% - 7px)}
-  body.app #scr-uitgaves .prod:nth-child(odd){margin-right:14px}
-  /* iets ruimere typografie zodat het niet als ingezoomde telefoon oogt */
-  body.app .tile h3{font-size:.98rem}
-  body.app .row .tx h3{font-size:.95rem}
-  /* hub-lijsten (Tools, Regelen, Kennis, Nalatenschap, Rouw) in twee kolommen */
-  body.app #scr-hub .pad{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px;align-content:start}
-  body.app #scr-hub .pad>.intro,
-  body.app #scr-hub .pad>.sub-t,
-  body.app #scr-hub .pad>.b2b,
-  body.app #scr-hub .pad>.hub-cta{grid-column:1 / -1}
-  body.app #scr-hub .row{margin-bottom:0;height:100%}
+  .scherm.breed{max-width:800px;padding:0 24px}.breed .schuif{margin:0 -24px;padding:0 24px 4px}
+  .breed .sit img{height:150px}
+  .uitg{grid-template-columns:1fr 1fr}
+  .breed .duo{display:grid;grid-template-columns:1.2fr 1fr;gap:12px;align-items:start}.breed .duo .onder{margin-top:0}
+  .breed .az{columns:2;column-gap:0}.breed .az .regel{break-inside:avoid}
+  .kaart{width:250px}
 }
-@media (min-width:1000px){
-  body.app .pad{max-width:920px}
-  body.app .hd{padding-left:max(16px,calc((100% - 920px)/2 + 4px));padding-right:max(16px,calc((100% - 920px)/2 + 4px))}
-  body.app .grid2{grid-template-columns:repeat(3,minmax(0,1fr))}
-  body.app .cats{grid-template-columns:repeat(4,minmax(0,1fr))}
-  body.app .car-imgwrap{height:360px}
-}
+@media (prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<div class="cap">
-  <span class="pill">UITVAART-PLATFORM · APP VERSIE 1</span>
-  <p>De complete app · <b>alle tools, kennis en de gids</b> bij de hand</p>
-</div>
-
-<div class="phone">
-  <div class="island"></div>
-  <div class="screen">
-    <div class="status"><span id="clock">9:41</span><span class="r">
-      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 17h2v3H2zm4-3h2v6H6zm4-4h2v10h-2zm4-3h2v13h-2zm4-3h2v16h-2z"/></svg>
-      <svg viewBox="0 0 26 24" fill="currentColor"><rect x="1" y="7" width="20" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="3" y="9" width="15" height="7" rx="1.5"/><rect x="22" y="10" width="2.5" height="5" rx="1"/></svg>
-    </span></div>
-
-    <div class="body" id="bodyArea">
-      <section class="scr on" id="scr-home"></section>
-      <section class="scr" id="scr-hub"></section>
-      <section class="scr" id="scr-gids"></section>
-      <section class="scr" id="scr-artikelen"></section>
-      <section class="scr" id="scr-uitgaves"></section>
-      <section class="scr" id="scr-calc"></section>
-      <section class="scr" id="scr-tool"></section>
-
-      <div class="ov" id="ov">
-        <div class="bgd" onclick="closeMenu()"></div>
-        <div class="panel">
-          <div class="mh"><span class="bf" id="menu-bf"></span><h2>Menu</h2><button class="x" onclick="closeMenu()">✕</button></div>
-          <div class="ml" id="menu-list"></div>
-        </div>
-      </div>
-    </div>
-
-    <nav class="nav" id="nav">
-      <button class="nav-item act" data-tab="home" onclick="goHome()"><span class="nic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 11 12 4l8 7" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 10v9h12v-9"/></svg></span>Start</button>
-      <button class="nav-item" data-tab="regelen" onclick="openHub('regelen','tab')"><span class="nic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="3.5" width="14" height="17" rx="2.5"/><path d="M9 8.5l1.3 1.3L13 7m-4 6 1.3 1.3L13 11.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Regelen</button>
-      <button class="nav-item" data-tab="tools" onclick="openHub('tools','tab')"><span class="nic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 7h8M8 11h2m4 0h2M8 15h2m4 0h2" stroke-linecap="round"/></svg></span>Tools</button>
-      <button class="nav-item" data-tab="kennis" onclick="openHub('kennis','tab')"><span class="nic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/></svg></span>Kennis</button>
-      <button class="nav-item" data-tab="gids" onclick="openGids('tab')"><span class="nic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-6-5-6-10a6 6 0 0 1 12 0c0 5-6 10-6 10z" stroke-linejoin="round"/><circle cx="12" cy="11" r="2.2"/></svg></span>Gids</button>
-    </nav>
-  </div>
-</div>
-
+<main id="scherm" class="scherm"></main>
+<nav class="balk" id="balk" aria-label="Snelmenu"></nav>
+<p class="alleen-voorlezen" id="zeg" role="status"></p>
+<noscript><p style="padding:24px">Zet JavaScript aan om de app te gebruiken, of ga naar <a href="https://uitvaart-platform.nl">Uitvaart-Platform.nl</a>.</p></noscript>
 <script>
 (function(){
 "use strict";
-var SITE='https://uitvaart-platform.nl';
-var TB='https://uitvaartplatform.github.io/uitvaart-tools/';
-var BFLY='<svg viewBox="0 0 40 35" fill="none" xmlns="http://www.w3.org/2000/svg">'
-+'<path fill="currentColor" opacity=".45" d="M13.22 3.78s-3.4.78-2.83-2.42c0 0 1-3.06 4.32 0 3.33 3.06 4.39 10.88 4.39 10.88s-2.4-7.82-5.88-8.46Z"/>'
-+'<path fill="currentColor" d="M17.9 22.62c-3.47-7.11-7.01-7.75-9.13-11.24C6.64 7.9 6.93 6.7 7.35 5.84c.36-.71 1.94-.63 2.58-.42l.02-.01A9.62 9.62 0 0 0 2.9 3.78c-4.67.7-2.33 6.11-2.12 6.47.21.35 1.13 2.77 4.88 5.97a110.6 110.6 0 0 1 6.73 6.25s3.96 3.27 4.24 7.26c0 0 0 2.63-.85 3.34 0 0 5.6-3.34 2.12-10.45Z"/>'
-+'<path fill="currentColor" opacity=".45" d="M5.58 16.15s-4.17 4.9-3.68 9.74c.5 4.83 3.47 6.9 3.47 6.9s.85.85 2.62 1.49 2.55 1.06 5.59.35c0 0 1.63-.64 2.2-1.56 0 0-1.35 2.06-5.1-.29-3.75-2.34-1.91-8.39-1.91-8.39s.42-1.99 1.9-3.62l-5.09-4.62ZM26.5 3.78s3.4.78 2.83-2.42c0 0-1-3.06-4.32 0-3.33 3.06-4.39 10.88-4.39 10.88s2.4-7.82 5.87-8.46Z"/>'
-+'<path fill="currentColor" d="M21.82 22.62c3.47-7.11 7.01-7.75 9.13-11.24 2.13-3.48 1.84-4.69 1.42-5.54-.36-.71-1.94-.63-2.58-.42l-.02-.01a9.62 9.62 0 0 1 7.06-1.63c4.67.7 2.33 6.11 2.12 6.47-.21.35-1.13 2.77-4.88 5.97-3.75 3.2-6.73 6.25-6.73 6.25s-3.96 3.27-4.24 7.26c0 0 0 2.63.85 3.34 0 0-5.6-3.34-2.13-10.45Z"/>'
-+'<path fill="currentColor" opacity=".45" d="M34.14 16.15s4.17 4.9 3.68 9.74c-.5 4.83-3.47 6.9-3.47 6.9s-.85.85-2.62 1.49-2.55 1.06-5.59.35c0 0-1.63-.64-2.2-1.56 0 0 1.35 2.06 5.1-.29 3.75-2.34 1.91-8.39 1.91-8.39s-.42-1.99-1.9-3.62l5.09-4.62Z"/>'
-+'</svg>';
-
-// ICONS
-var I={
- regelen:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="5" y="3.5" width="14" height="17" rx="2.5"/><path d="M9 8.5l1.3 1.3L13 7m-4 6 1.3 1.3L13 11.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
- tools:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 7h8M8 11h2m4 0h2M8 15h2m4 0h2" stroke-linecap="round"/></svg>',
- kennis:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/></svg>',
- gids:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21s-6-5-6-10a6 6 0 0 1 12 0c0 5-6 10-6 10z" stroke-linejoin="round"/><circle cx="12" cy="11" r="2.2"/></svg>',
- rouw:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 20s-7-4.3-7-9.5A3.6 3.6 0 0 1 12 8a3.6 3.6 0 0 1 7 2.5c0 5.2-7 9.5-7 9.5z" stroke-linejoin="round"/></svg>',
- erf:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3v18M5 7h14M7 7l-3 6h6zm10 0-3 6h6z" stroke-linecap="round" stroke-linejoin="round"/></svg>',
- agenda:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="5" width="16" height="16" rx="2.5"/><path d="M4 9h16M8 3v4m8-4v4" stroke-linecap="round"/></svg>',
- uitgaves:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v18H6.5A1.5 1.5 0 0 1 5 19.5z"/><path d="M9 7h6M9 11h6" stroke-linecap="round"/></svg>',
- b2b:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8 7V5.5A1.5 1.5 0 0 1 9.5 4h5A1.5 1.5 0 0 1 16 5.5V7" stroke-linecap="round"/></svg>',
- over:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01" stroke-linecap="round"/></svg>',
- ext:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 4h6v6M20 4l-9 9M10 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
- book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v18H6.5A1.5 1.5 0 0 1 5 19.5z"/></svg>',
- cite:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 21V5a2 2 0 0 1 2-2h7l5 5v13" stroke-linejoin="round"/><path d="M9 13l2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+var SITE='https://uitvaart-platform.nl', APPV='2';
+var P={
+  plan:'<rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M8.5 3v4M15.5 3v4M9 14.5l2 2 4-3.5"/>',
+  euro:'<path d="M17.5 6.5A7 7 0 1 0 17.5 17.5M3.5 10.5h9M3.5 13.5h8"/>',
+  pin:'<path d="M12 21s-7-6-7-11.3a7 7 0 0 1 14 0C19 15 12 21 12 21z"/><circle cx="12" cy="9.7" r="2.5"/>',
+  boek:'<path d="M12 6.5C10 5 7 4.5 3.5 4.8v13.4C7 18 10 18.5 12 20c2-1.5 5-2 8.5-1.8V4.8C17 4.5 14 5 12 6.5zM12 6.5V20"/>',
+  hart:'<path d="M12 20s-7.5-4.6-7.5-10.3A4.2 4.2 0 0 1 12 7.2a4.2 4.2 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z"/>',
+  mens:'<circle cx="12" cy="7" r="3.5"/><path d="M5.5 20.5c.4-4 3-6.5 6.5-6.5s6.1 2.5 6.5 6.5"/>',
+  werk:'<rect x="3.5" y="7.5" width="17" height="12" rx="2.5"/><path d="M9 7.5V5h6v2.5M3.5 13h17"/>',
+  lijst:'<path d="M10 6h10M10 12h10M10 18h10M4 6l1.2 1.2L7.4 5M4 12l1.2 1.2L7.4 11M4 18l1.2 1.2L7.4 17"/>',
+  bel:'<path d="M5 4h4l1.5 4.5L8.3 10a12 12 0 0 0 5.7 5.7l1.5-2.2L20 15v4a1.5 1.5 0 0 1-1.6 1.5C11 20 4 13 3.5 5.6A1.5 1.5 0 0 1 5 4z"/>',
+  calc:'<rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7h7M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01M8.5 15h.01M12 15h.01M15.5 15h.01M8.5 18h.01M12 18h3.5"/>',
+  zoek:'<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3"/>',
+  doc:'<path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/>',
+  cam:'<path d="M4 8h3.5L9 5.5h6L16.5 8H20v11H4z"/><circle cx="12" cy="13" r="3.3"/>',
+  bloem:'<circle cx="12" cy="8.5" r="2"/><path d="M12 6.5c-1.5-4 3-4 2 0 4-1 4 3 0 2.8 2.5 3-1 4.7-2 1.2-1 3.5-4.5 1.8-2-1.2-4 .2-4-3.8 0-2.8M12 11v10M12 17c2.5 0 4-1 4.5-3"/>',
+  menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',
+  kruis:'<path d="m6 6 12 12M18 6 6 18"/>',
+  huis:'<path d="M4 11 12 4l8 7v9h-5.5v-5.5h-5V20H4z"/>',
+  om:'<path d="m5 9 7 7 7-7"/>',
+  re:'<path d="m9 5 7 7-7 7"/>',
+  krant:'<path d="M4 5h13v14.5H5.5A1.5 1.5 0 0 1 4 18zM17 9h3v9a1.5 1.5 0 0 1-3 0M7 9h7M7 12.5h7M7 16h4"/>',
+  tas:'<path d="M5.5 8h13l1 12.5h-15zM9 10.5V7a3 3 0 0 1 6 0v3.5"/>',
+  bell:'<path d="M6 9a6 6 0 0 1 12 0c0 6.5 2.5 8 2.5 8h-17S6 15.5 6 9zM10 20.5h4"/>',
+  aa:'<path d="M3.5 18 8.5 6l5 12M5.2 14h6.6M15 18l3-7 3 7M16 15.7h4"/>',
+  kar:'<path d="M3.5 4.5h2.3l2.2 11h9.5l2-7.8H6.7"/><circle cx="9.5" cy="19" r="1.3"/><circle cx="16.5" cy="19" r="1.3"/>',
+  info:'<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h.01"/>',
+  slot:'<rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/>',
+  auto:'<path d="M3 16.5v-4l2.5-5h9l3.5 4.5 3 1v3.5zM3 12.5h15"/><circle cx="7.5" cy="17" r="1.8"/><circle cx="16.5" cy="17" r="1.8"/>',
+  kist:'<path d="M9 3.5h6l3 5-2.5 12h-7L6 8.5z"/>'
 };
+var VLINDER='<svg aria-hidden="true" viewBox="0 0 40 35" fill="none"><path fill="currentColor" opacity=".45" d="M13.22 3.78s-3.4.78-2.83-2.42c0 0 1-3.06 4.32 0 3.33 3.06 4.39 10.88 4.39 10.88s-2.4-7.82-5.88-8.46Z"/><path fill="currentColor" d="M17.9 22.62c-3.47-7.11-7.01-7.75-9.13-11.24C6.64 7.9 6.93 6.7 7.35 5.84c.36-.71 1.94-.63 2.58-.42l.02-.01A9.62 9.62 0 0 0 2.9 3.78c-4.67.7-2.33 6.11-2.12 6.47.21.35 1.13 2.77 4.88 5.97a110.6 110.6 0 0 1 6.73 6.25s3.96 3.27 4.24 7.26c0 0 0 2.63-.85 3.34 0 0 5.6-3.34 2.12-10.45Z"/><path fill="currentColor" opacity=".45" d="M5.58 16.15s-4.17 4.9-3.68 9.74c.5 4.83 3.47 6.9 3.47 6.9s.85.85 2.62 1.49 2.55 1.06 5.59.35c0 0 1.63-.64 2.2-1.56 0 0-1.35 2.06-5.1-.29-3.75-2.34-1.91-8.39-1.91-8.39s.42-1.99 1.9-3.62l-5.09-4.62ZM26.5 3.78s3.4.78 2.83-2.42c0 0-1-3.06-4.32 0-3.33 3.06-4.39 10.88-4.39 10.88s2.4-7.82 5.87-8.46Z"/><path fill="currentColor" d="M21.82 22.62c3.47-7.11 7.01-7.75 9.13-11.24 2.13-3.48 1.84-4.69 1.42-5.54-.36-.71-1.94-.63-2.58-.42l-.02-.01a9.62 9.62 0 0 1 7.06-1.63c4.67.7 2.33 6.11 2.12 6.47-.21.35-1.13 2.77-4.88 5.97-3.75 3.2-6.73 6.25-6.73 6.25s-3.96 3.27-4.24 7.26c0 0 0 2.63.85 3.34 0 0-5.6-3.34-2.13-10.45Z"/><path fill="currentColor" opacity=".45" d="M34.14 16.15s4.17 4.9 3.68 9.74c-.5 4.83-3.47 6.9-3.47 6.9s-.85.85-2.62 1.49-2.55 1.06-5.59.35c0 0-1.63-.64-2.2-1.56 0 0 1.35 2.06 5.1-.29 3.75-2.34 1.91-8.39 1.91-8.39s-.42-1.99-1.9-3.62l5.09-4.62Z"/></svg>';
+function I(n){ return '<svg class="i" viewBox="0 0 24 24" aria-hidden="true">'+P[n]+'</svg>'; }
 
-// SECTIE-DATA (alle items linken naar het eigen platform)
-function u(p){ return p.indexOf('http')===0 ? p : SITE+p; }
-var SECTIONS={
- regelen:{title:'Uitvaart regelen', icon:'regelen', sub:'Stap voor stap, op je eigen tempo.', intro:'Alles om een uitvaart te regelen, van stappenplan tot kosten en verzekering.', items:[
-   {l:'Waar begin ik', s:'Je eerste stappen op een rij', p:'/waar-begin-ik'},
-   {l:'Compleet stappenplan', s:'Wat regelen na een overlijden', p:'/wat-regelen-na-overlijden-compleet-stappenplan'},
-   {l:'Stappenplan per situatie', s:'Toegespitst op jouw situatie', p:'/uitvaart-stappenplan-categorie'},
-   {l:'Uitvaartvormen', s:'Cremeren, begraven, natuur en meer', p:'/uitvaartvormen'},
-   {l:'Uitvaart keuzehulp', s:'Ontdek wat bij je past', p:'/uitvaart-keuzehulp'},
-   {l:'Uitvaart matchmaker', s:'Vind de juiste ondernemer', p:'/uitvaart-matchmaker'},
-   {l:'Uitvaartkosten', s:'Wat kost een uitvaart', p:'/uitvaartkosten'},
-   {l:'Wat mag je zelf regelen', s:'Meer dan je denkt', p:'/zelf-regelen'},
-   {l:'Een offerte begrijpen', s:'Zo lees je een uitvaartofferte', p:'/offerte-begrijpen'},
-   {l:'Grafrechten per gemeente', s:'Tarieven in jouw gemeente', p:'/grafrechten-per-gemeente'},
-   {l:'Kosten en vergoedingen', s:'Waar je recht op hebt', p:'/kosten-vergoedingen'},
-   {l:'Wat kost wat bij een uitvaart', s:'Alle posten uitgelegd', p:'/wat-kost-wat-bij-een-uitvaart'},
-   {l:'Uitvaartverzekeringen', s:'Vergelijk de dekkingen', p:'/uitvaartverzekering'},
-   {head:'Bijbehorende tools'},
-   {l:'Uitvaartplanner', s:'Plan de uitvaart stap voor stap', p:'/uitvaartplanner'},
-   {l:'Stappenplan na overlijden', s:'Je persoonlijke takenlijst', p:'/stappenplan-na-overlijden'},
-   {l:'Uitvaartkosten calculator PRO', s:'Schat de kosten in jouw regio', p:'/uitvaartkosten-calculator-pro'},
-   {l:'Nabestaanden geldwijzer', s:'Je inkomen na een overlijden', p:'/nabestaanden-geldwijzer'}
- ]},
- tools:{title:'Tools en hulpmiddelen', icon:'tools', sub:'Reken en kies, gratis en privacyvriendelijk.', intro:'Alle hulpmiddelen van het platform, altijd de nieuwste versie.', items:[
-   {l:'Vlinderkompas', s:'Vertel wat er speelt, het kompas wijst de weg', p:'/vlinderkompas'},
-   {head:'Uitvaart regelen'},
-   {l:'Uitvaartplanner', s:'Plan de uitvaart stap voor stap', p:'/uitvaartplanner'},
-   {l:'Stappenplan na overlijden', s:'Je persoonlijke takenlijst', p:'/stappenplan-na-overlijden'},
-   {l:'Uitvaart matchmaker', s:'Vind de juiste ondernemer', p:'/uitvaart-matchmaker'},
-   {l:'Uitvaartkosten calculator PRO', s:'Schat de kosten in jouw regio', p:'/uitvaartkosten-calculator-pro'},
-   {head:'Geld en nalatenschap'},
-   {l:'Nabestaanden geldwijzer', s:'Je inkomen na een overlijden', p:'/nabestaanden-geldwijzer'},
-   {l:'Erfbelasting calculator PRO', s:'Bereken de erfbelasting', p:'/erfbelasting-calculator-pro'},
-   {l:'Erfdeel berekenaar', s:'Verdeel volgens het erfrecht', p:'/erfdeel-berekenaar'},
-   {l:'Executeur-dashboard', s:'Alles voor de executeur op een rij', p:'/executeur-dashboard-pro'},
-   {l:'Erfenis aanvaarden keuzehulp', s:'Aanvaarden, beneficiair of verwerpen', tool:TB+'beneficiair-aanvaarden-tool.html'},
-   {head:'Rouw'},
-   {l:'Rouw en verlies', s:'Dagboek, stemmingsmeter en kleine stappen', p:'/rouw-en-verlies'},
-   {l:'Mijn Afscheidsmaatje', s:'Rouwtool speciaal voor kinderen', p:'/afscheidsmaatje'},
-   {l:'Alle hulpmiddelen', s:'Het complete overzicht op de site', p:'/tools'}
- ]},
- kennis:{title:'Kennisbank', icon:'kennis', sub:'Antwoord op elke vraag rond afscheid.', intro:'Een van de grootste kennisbanken van de branche, altijd actueel.', items:[
-   {l:'Veelgestelde vragen', s:'Honderden vragen beantwoord', p:'/veelgestelde-vragen'},
-   {l:'Woordenlijst A-Z', s:'Alle begrippen uitgelegd', p:'/woordenlijst'},
-   {l:'Statistieken 2026', s:'Cijfers over uitvaart in Nederland', p:'/uitvaart-statistieken-nederland'},
-   {l:'Wetgeving', s:'De regels rond overlijden', p:'/uitvaartwetgeving'},
-   {l:'Religie en cultuur', s:'Gebruiken per geloof en cultuur', p:'/uitvaart-per-religie-en-cultuur'},
-   {l:'Uitvaart per plaats', s:'Informatie in jouw regio', p:'/uitvaart-per-plaats'},
-   {l:'Begraafplaatsen Nederland', s:'Vind een begraafplaats', p:'/begraafplaatsen-nederland'},
-   {l:'Rouw atlas wereldwijd', s:'Rouwgebruiken over de wereld', p:'/rouw-atlas'},
-   {l:'Alle onderwerpen', s:'De hele kennisbank op een rij', p:'/onderwerpen'},
-   {l:'Nieuws', s:'Actueel uit de uitvaartwereld', p:'/nieuws'},
-   {l:'Alle artikelen', s:'Nieuws en tips, dagelijks bijgewerkt', screen:'artikelen'}
- ]},
- rouw:{title:'Rouw en steun', icon:'rouw', sub:'Je hoeft het niet alleen te dragen.', intro:'Rust en steun rond verlies, in je eigen tempo.', items:[
-   {l:'Rouwverwerking', s:'Omgaan met verlies', p:'/rouwverwerking'},
-   {l:'Rouw en verlies', s:'Alles over rouw op een plek', p:'/rouw'},
-   {l:'Kosten van rouw', s:'De minder zichtbare kant', p:'/kosten-van-rouw'},
-   {l:'Rouw atlas wereldwijd', s:'Rouwgebruiken over de wereld', p:'/rouw-atlas'},
-   {l:'Palliatieve zorg en hospice', s:'Zorg in de laatste fase', p:'/palliatieve-zorg'},
-   {head:'Hulpmiddelen'},
-   {l:'Rouw en verlies (tool)', s:'Dagboek, stemmingsmeter en kleine stappen', p:'/rouw-en-verlies'},
-   {l:'Mijn Afscheidsmaatje', s:'Rouwtool speciaal voor kinderen', p:'/afscheidsmaatje'},
-   {l:'Rouwbegeleiders', s:'Vind steun in de bedrijvengids', p:'/bedrijven/rouwbegeleiding-en-nazorg'}
- ]},
- erf:{title:'Nalatenschap en erfrecht', icon:'erf', sub:'Erfenis, testament en de financiele kant.', intro:'Begrijp je rechten en plichten rond de nalatenschap.', items:[
-   {l:'Nalatenschap en erfrecht', s:'De basis uitgelegd', p:'/nalatenschap-erfrecht'},
-   {l:'Erfenis en testament', s:'Wat regelt een testament', p:'/erfenis-en-testament'},
-   {l:'Erfrecht wereldwijd', s:'Erfrecht over de grens', p:'/atlas-erfrecht-wereldwijd'},
-   {l:'Nabestaanden financieel', s:'Inkomen en regelingen', p:'/nabestaanden-financieel'},
-   {l:'Digitale nalatenschap', s:'Accounts en wachtwoorden', p:'/digitale-nalatenschap'},
-   {l:'Wat als scenario\u0027s', s:'Doordenk je situatie', p:'/wat-als-scenarios'},
-   {head:'Bijbehorende tools'},
-   {l:'Erfbelasting calculator PRO', s:'Bereken de erfbelasting', p:'/erfbelasting-calculator-pro'},
-   {l:'Erfdeel berekenaar', s:'Verdeel volgens het erfrecht', p:'/erfdeel-berekenaar'},
-   {l:'Executeur-dashboard', s:'Alles voor de executeur op een rij', p:'/executeur-dashboard-pro'},
-   {l:'Nabestaanden geldwijzer', s:'Je inkomen na een overlijden', p:'/nabestaanden-geldwijzer'},
-   {l:'Erfenis aanvaarden keuzehulp', s:'Maak een onderbouwde keuze', tool:TB+'beneficiair-aanvaarden-tool.html'}
- ]},
- agenda:{title:'Agenda', icon:'agenda', sub:'Bijeenkomsten en evenementen.', intro:'Wat er speelt rond afscheid en rouw.', items:[
-   {l:'Brancheagenda', s:'Bekijk alle bijeenkomsten', p:'/agenda'}
- ]},
- b2b:{title:'Voor professionals', icon:'b2b', sub:'Word zichtbaar bij een groot publiek.', intro:'Sluit je aan bij het grootste uitvaartplatform van Nederland.', cta:true, items:[
-   {l:'Zakelijke bedrijvengids', s:'Jouw organisatie in de app', p:'/bedrijvengids'},
-   {l:'B2B netwerkplatform', s:'Het zakelijke netwerk', p:'/b2b-netwerkplatform'},
-   {l:'Adverteermogelijkheden', s:'Platform, magazine en dossier', p:'/adverteermogelijkheden'},
-   {l:'Uitvaartmasterclass', s:'Opleidingen voor de branche', p:'/uitvaartmasterclass'},
-   {l:'Uitvaart Draaiboek Pro', s:'Het draaiboek voor ondernemers', p:'/uitvaartdraaiboek-pro'},
-   {l:'Zakelijke diensten', s:'Foto, film, marketing en meer', p:'/zakelijke-diensten'},
-   {l:'Adverteren', s:'Mogelijkheden en tarieven', p:'/adverteren'}
- ]},
- over:{title:'Over ons', icon:'over', sub:'Onafhankelijk, betrouwbaar en herkend.', intro:'', items:[
-   {l:'Wie zijn wij', s:'Ons verhaal', p:'/wie-zijn-wij'},
-   {l:'Ons team', s:'De mensen erachter', p:'/over-ons'},
-   {l:'Rondleiding', s:'Ontdek het platform', p:'/welkom-op-uitvaart-platformnl'},
-   {l:'Geciteerd door de overheid', s:'Onze autoriteit', p:'/geciteerd-door-overheid'},
-   {l:'Contact', s:'Neem contact op', p:'/contact'},
-   {l:'Redactioneel beleid', s:'Hoe wij werken', p:'/redactioneel-beleid'},
-   {l:'Privacy en cookies', s:'Jouw privacy', p:'/privacy-en-cookieverklaring'},
-   {l:'Algemene voorwaarden', s:'', p:'/algemene-voorwaarden'}
- ]}
-};
+/* ---------- de inhoud van het menu ---------- */
+var SITUATIES=[
+  {t:"Iemand overleden",f:"iemand-overleden",g:[
+    ["Er is iemand overleden",[["Stappenplan na overlijden","/stappenplan-na-overlijden","23 stappen, van de eerste 24 uur tot de maanden daarna"],["Wie moet je informeren","/opzeglijst","Instanties op een rij, en wat vanzelf gaat"],["Een offerte begrijpen","/offerte-begrijpen","Welke posten erin zitten en wat verplicht is"],["Wat mag je zelf regelen","/zelf-regelen","Een uitvaartondernemer is niet verplicht"],["Regelmap: samen afvinken","/regelmap"],["Waar begin ik","/waar-begin-ik"],["Uitvaartvormen","/uitvaartvormen"],["Wat als-scenario’s","/wat-als-scenarios"],["Stappenplan per situatie","/uitvaart-stappenplan-categorie"],["Compleet stappenplan","/wat-regelen-na-overlijden-compleet-stappenplan"],["Een uitvaartondernemer kiezen","/uitvaart-keuzehulp"]]]
+  ]},
+  {t:"Vooruit regelen",f:"vooruit-regelen",g:[
+    ["Ik wil vooruit regelen",[["Uitvaartplanner","/uitvaartplanner","Plan stap voor stap en leg vast wat je wilt"],["Uitvaart-matchmaker","/uitvaart-matchmaker","Vind de specialisten die bij jou passen"],["Uitvaartverzekering","/uitvaartverzekering","Wat je krijgt en waar je op let"],["The Perfect Goodbye","/the-perfect-goodbye","Het nabestaandendossier voor je dierbaren"],["Uitvaartvormen","/uitvaartvormen"],["Digitale nalatenschap","/digitale-nalatenschap"]]]
+  ]},
+  {t:"Ik heb iemand verloren",f:"iemand-verloren",g:[
+    ["Ik heb iemand verloren",[["Over rouw","/rouw","Rouw kent geen vaste vorm of duur"],["Rouwverwerking","/rouwverwerking","Wat je kan helpen, in je eigen tempo"],["Rouw en verlies","/rouw-en-verlies","Voor zware dagen, en waar je terechtkunt"],["Vind begeleiding","/bedrijven/rouwbegeleiding-en-nazorg","Begeleiders die met je meelopen, zonder haast"],["Financiële gevolgen van verlies","/kosten-van-rouw"],["Rouw wereldwijd","/rouw-atlas"]]]
+  ]}
+];
+var ONDERWERPEN=[
+  {t:"Kosten en verzekering",i:"euro",g:[
+    ["",[["Uitvaartkosten-calculator","/uitvaartkosten-calculator-pro"],["Nabestaanden geldwijzer","/nabestaanden-geldwijzer"],["Uitvaartkosten","/uitvaartkosten"],["Grafrechten per gemeente","/grafrechten-per-gemeente"],["Wat kost wat bij een uitvaart","/wat-kost-wat-bij-een-uitvaart"],["Crematoria en tarieven","/crematoria"],["Kosten en vergoedingen","/kosten-vergoedingen"],["Uitvaartverzekering","/uitvaartverzekering"]]]
+  ]},
+  {t:"Nalatenschap en erfenis",i:"doc",g:[
+    ["",[["Alles over nalatenschap","/nalatenschap-erfrecht"]]],
+    ["Ik moet iets afhandelen",[["Executeur-dashboard","/executeur-dashboard-pro"],["Wie moet je informeren","/opzeglijst"],["Digitale nalatenschap","/digitale-nalatenschap"],["Nabestaanden financieel","/nabestaanden-financieel"],["Erfenis aanvaarden of weigeren","/erfenis-en-testament"]]],
+    ["Wie erft wat?",[["Erfdeelberekenaar","/erfdeel-berekenaar"],["Erfbelastingcalculator PRO","/erfbelasting-calculator-pro"],["Erfenis en testament","/erfenis-en-testament"],["Nabestaanden geldwijzer","/nabestaanden-geldwijzer"]]],
+    ["Meer over erven",[["Erfrecht wereldwijd","/atlas-erfrecht-wereldwijd"],["Beroemde nalatenschappen","/beroemde-nalatenschappen"],["Artikelen over erfrecht","/artikelen?categorie=erfrecht"]]]
+  ]},
+  {t:"Rouw en verlies",i:"hart",g:[
+    ["",[["Alles over rouw","/rouw"]]],
+    ["Ik heb iemand verloren",[["Rouwverwerking","/rouwverwerking"],["Rouw en verlies","/rouw-en-verlies"],["Vind begeleiding","/bedrijven/rouwbegeleiding-en-nazorg"],["Financiële gevolgen van verlies","/kosten-van-rouw"],["Rouw wereldwijd","/rouw-atlas"]]],
+    ["Een kind heeft vragen",[["Mijn Afscheidsmaatje","/afscheidsmaatje"],["Kinderen en de dood","/kinderen-en-de-dood"],["Kinderuitvaarten","/bedrijven/kinderuitvaarten"]]],
+    ["Rouw op het werk",[["Rouw op het werk","/rouw-op-het-werk"]]],
+    ["Iemand is ernstig ziek",[["Palliatieve zorg","/palliatieve-zorg"],["Stervensbegeleiding","/bedrijven/stervensbegeleiding"],["Uitvaartplanner","/uitvaartplanner"]]]
+  ]},
+  {t:"Begraafplaatsen en crematoria",i:"pin",g:[
+    ["",[["Begraafplaatsengids","/begraafplaatsen-nederland"],["Bekende Nederlanders","/bekende-nederlanders-rustplaats"],["Uitvaart in jouw gemeente","/uitvaart-in"],["Uitvaart per plaats","/uitvaart-per-plaats"],["Crematoria en tarieven","/crematoria"],["Grafrechten per gemeente","/grafrechten-per-gemeente"]]]
+  ]},
+  {t:"Nieuws en artikelen",i:"krant",g:[
+    ["",[["Nieuws","/nieuws"],["Dossiers","/dossiers"],["Alle artikelen","/artikelen"],["Alle onderwerpen","/onderwerpen"],["Artikelen per onderwerp","@artikelen"]]]
+  ]},
+  {t:"Kennisbank en veelgestelde vragen",i:"boek",p:"Antwoorden op vragen rond afscheid.",g:[
+    ["",[["Veelgestelde vragen","/veelgestelde-vragen"],["Woordenlijst A–Z","/woordenlijst"],["Uitvaartwetgeving","/uitvaartwetgeving"],["Religie en cultuur","/uitvaart-per-religie-en-cultuur"],["Statistieken Nederland","/uitvaart-statistieken-nederland"],["Dossiers","/dossiers"]]]
+  ]},
+  {t:"Shop en uitgaves",i:"tas",g:[
+    ["",[["Bestellen","/winkel"],["Uitvaartmagazine Uitvaart-Inside","/uitvaart-inside"],["Nabestaandendossier The Perfect Goodbye","/the-perfect-goodbye"],["Alle adverteermogelijkheden","/adverteermogelijkheden"],["Adverteren in Uitvaart-Inside","/adverteren-uitvaart-inside"],["Adverteren in The Perfect Goodbye","/adverteren-the-perfect-goodbye"],["Adverteren op het platform","/adverteren"]]]
+  ]},
+  {t:"Voor ondernemers",i:"werk",g:[
+    ["",[["Alles voor ondernemers","/bedrijvengids"]]],
+    ["Word gevonden",[["Je organisatie aanmelden","/registreren?soort=ondernemer"],["Word zichtbaar in de gids","/adverteren"],["Het Branchenetwerk","/branchenetwerk"],["Brancheagenda: beurzen en bijeenkomsten","/agenda"],["Zakelijk netwerk voor de uitvaartbranche","/b2b-netwerkplatform"],["Contact met de redactie","/contact"],["Redactioneel beleid","/redactioneel-beleid"],["Geciteerd door de overheid","/geciteerd-door-overheid"]]],
+    ["Adverteren",[["Alle adverteermogelijkheden","/adverteermogelijkheden"],["Adverteren in Uitvaart-Inside","/adverteren-uitvaart-inside"],["Adverteren in The Perfect Goodbye","/adverteren-the-perfect-goodbye"],["Voorwaarden voor adverteerders","/voorwaarden-voor-adverteerders"]]],
+    ["Onze diensten",[["Website ontwerp en realisatie","/webdesign"],["Social media marketing","/social-media"],["Corporate fotoshoot","/corporate-fotografie"],["Corporate filmproductie","/videografie"],["Alle zakelijke diensten","/zakelijke-diensten"]]],
+    ["Vak en opleiding",[["Gediplomeerd Uitvaartverzorger","https://uitvaartmasterclass.nl/?opleiding=gediplomeerd-uitvaartverzorger"],["Uitvaartwetgeving","/uitvaartwetgeving"],["Statistieken Nederland","/uitvaart-statistieken-nederland"],["Over de Uitvaartmasterclass","/uitvaartmasterclass"],["Hoe het werkt","https://uitvaartmasterclass.nl/"],["Uitvaartdraaiboek Pro","/uitvaartdraaiboek-pro"]]]
+  ]}
+];
 
-// Bedrijvengids categorieen (echte URL\u0027s /bedrijven/<slug>, site 3.0)
-var POP=[['Uitvaartondernemingen','uitvaartondernemingen'],['Rouwbegeleiding en nazorg','rouwbegeleiding-en-nazorg'],['Bloemen','bloemen'],['Fotograaf','fotograaf'],['Rouwvervoer','rouwvervoer'],['Kisten en manden','kisten-manden']];
-var CATS=[['Afscheidskunst','afscheidskunst'],['Asverstrooiing','asverstrooiing'],['Begraafplaats en crematorium','begraafplaats-crematorium'],['Bereikbaarheidsdiensten','bereikbaarheidsdiensten'],['Beveiliging','beveiliging'],['Bloemen','bloemen'],['Boedelruiming en ontruiming','boedelruiming-ontruiming'],['Brancheverenigingen','brancheverenigingen'],['Catering','catering'],['Dierenuitvaarten','dierenuitvaarten'],['Dragers','dragers'],['Erfrecht','erfrecht'],['Familiemediation','familiemediation'],['Fotograaf','fotograaf'],['Geurbeleving','geurbeleving'],['Goede doelen','goede-doelen'],['Graf en gedenktekens','graf-gedenktekens'],['Grafzorg','grafzorg'],['Herinneringsproducten','herinneringsproducten'],['Herinneringssieraden','herinneringssieraden'],['Juridisch advies','juridisch-advies'],['Keurmerken','keurmerken'],['Kinderuitvaarten','kinderuitvaarten'],['Kisten en manden','kisten-manden'],['Kleding','kleding'],['Livestreaming','livestreaming'],['Locatie','locatie'],['Makelaar','makelaar'],['Media','media'],['Muziek','muziek'],['Nalatenschap','nalatenschap'],['Opbaren en verzorging','opbaren-verzorging'],['Opleidingen','opleidingen'],['Reiniging','reiniging'],['Repatriering','repatriering'],['Resomeren','resomeren'],['Rituelen en tradities','rituelen-tradities'],['Rouwbegeleiding en nazorg','rouwbegeleiding-en-nazorg'],['Rouwcentra','rouwcentra'],['Rouwdrukwerk','rouwdrukwerk'],['Rouwvervoer','rouwvervoer'],['Software en administratie','software-administratie'],['Sprekers en schrijvers','sprekers-schrijvers'],['Stervensbegeleiding','stervensbegeleiding'],['Stichtingen','stichtingen'],['Styling en decoratie','styling-en-decoratie'],['Theater voorstelling','theater-voorstelling'],['Uitvaartbegeleiding','uitvaartbegeleiding'],['Uitvaartbenodigdheden','uitvaartbenodigdheden'],['Uitvaartondernemingen','uitvaartondernemingen'],['Uitvaarttips','uitvaarttips'],['Uitvaartverzekeringen','uitvaartverzekeringen'],['Unieke uitvaartlocaties','unieke-uitvaartlocaties'],['Urnen','urnen'],['Vervoer en logistiek','vervoer-en-logistiek'],['Videograaf','videograaf'],['Wade','wade'],['Zorginstellingen','zorginstellingen']];
+var DIRECT=[['krant','Nieuws','/nieuws'],['calc','Kosten berekenen','/uitvaartkosten-calculator-pro'],['pin','Begraafplaatsen','/begraafplaatsen-nederland'],['boek','Veelgestelde vragen','/veelgestelde-vragen']];
+var TOOLS=[['calc','Uitvaartkosten-calculator','/uitvaartkosten-calculator-pro'],['lijst','Stappenplan na overlijden','/stappenplan-na-overlijden'],['plan','Uitvaartplanner','/uitvaartplanner'],['mens','Mijn Afscheidsmaatje','/afscheidsmaatje'],['doc','Executeur-dashboard','/executeur-dashboard-pro'],['zoek','Uitvaart-matchmaker','/uitvaart-matchmaker'],['euro','Nabestaanden geldwijzer','/nabestaanden-geldwijzer'],['hart','Rouw en verlies','/rouw-en-verlies'],['calc','Erfdeelberekenaar','/erfdeel-berekenaar'],['calc','Erfbelastingcalculator PRO','/erfbelasting-calculator-pro'],['lijst','Alle tools bekijken','/tools']];
+var OVER=[['Over Uitvaart-Platform.nl','/over-ons'],['Wie zijn wij','/wie-zijn-wij'],['Rondleiding','/welkom-op-uitvaart-platformnl'],['Redactioneel beleid','/redactioneel-beleid'],['Geciteerd door de overheid','/geciteerd-door-overheid']];
+var POPULAIR=[['werk','Uitvaartondernemingen','uitvaartondernemingen'],['hart','Rouwbegeleiding en nazorg','rouwbegeleiding-en-nazorg'],['bloem','Bloemen','bloemen'],['cam','Fotograaf','fotograaf'],['auto','Rouwvervoer','rouwvervoer'],['kist','Kisten en manden','kisten-manden']];
+var CATS=[['Afscheidskunst','afscheidskunst'],['Asverstrooiing','asverstrooiing'],['Begraafplaats en crematorium','begraafplaats-crematorium'],['Bereikbaarheidsdiensten','bereikbaarheidsdiensten'],['Beveiliging','beveiliging'],['Bloemen','bloemen'],['Boedelruiming en ontruiming','boedelruiming-ontruiming'],['Brancheverenigingen','brancheverenigingen'],['Catering','catering'],['Dierenuitvaarten','dierenuitvaarten'],['Dragers','dragers'],['Erfrecht','erfrecht'],['Familiemediation','familiemediation'],['Fotograaf','fotograaf'],['Geurbeleving','geurbeleving'],['Goede doelen','goede-doelen'],['Graf en gedenktekens','graf-gedenktekens'],['Grafzorg','grafzorg'],['Herinneringsproducten','herinneringsproducten'],['Herinneringssieraden','herinneringssieraden'],['Juridisch advies','juridisch-advies'],['Keurmerken','keurmerken'],['Kinderuitvaarten','kinderuitvaarten'],['Kisten en manden','kisten-manden'],['Kleding','kleding'],['Livestreaming','livestreaming'],['Locatie','locatie'],['Media','media'],['Muziek','muziek'],['Nalatenschap','nalatenschap'],['Opbaren en verzorging','opbaren-verzorging'],['Opleidingen','opleidingen'],['Repatriëring','repatriering'],['Resomeren','resomeren'],['Rituelen en tradities','rituelen-tradities'],['Rouwbegeleiding en nazorg','rouwbegeleiding-en-nazorg'],['Rouwcentra','rouwcentra'],['Rouwdrukwerk','rouwdrukwerk'],['Rouwvervoer','rouwvervoer'],['Software en administratie','software-administratie'],['Sprekers en schrijvers','sprekers-schrijvers'],['Stervensbegeleiding','stervensbegeleiding'],['Stichtingen','stichtingen'],['Styling en decoratie','styling-en-decoratie'],['Uitvaartbegeleiding','uitvaartbegeleiding'],['Uitvaartbenodigdheden','uitvaartbenodigdheden'],['Uitvaartondernemingen','uitvaartondernemingen'],['Uitvaartverzekeringen','uitvaartverzekeringen'],['Unieke uitvaartlocaties','unieke-uitvaartlocaties'],['Urnen','urnen'],['Vervoer en logistiek','vervoer-en-logistiek'],['Videograaf','videograaf'],['Wade','wade'],['Zorginstellingen','zorginstellingen']];
+var ARTCATS=[['Afscheidskunst','afscheidskunst'],['Asverstrooiing','asverstrooiing'],['Begraafplaats en crematorium','begraafplaats-crematorium'],['Beveiliging','beveiliging'],['Bloemen','bloemen'],['Boedelruiming en ontruiming','boedelruiming-ontruiming'],['Catering','catering'],['Dierenuitvaarten','dierenuitvaarten'],['Dragers','dragers'],['Erfrecht','erfrecht'],['Familiemediation','familiemediation'],['Fotograaf','fotograaf'],['Geurbeleving','geurbeleving'],['Goede doelen','goede-doelen'],['Graf en gedenktekens','graf-gedenktekens'],['Grafzorg','grafzorg'],['Herinneringsproducten','herinneringsproducten'],['Herinneringssieraden','herinneringssieraden'],['Juridisch advies','juridisch-advies'],['Kinderuitvaarten','kinderuitvaarten'],['Kisten en manden','kisten-manden'],['Kleding','kleding'],['Livestreaming','livestreaming'],['Locatie','locatie'],['Makelaar','makelaar'],['Muziek','muziek'],['Nalatenschap','nalatenschap'],['Opbaren en verzorgen','opbaren-verzorging'],['Repatriëring','repatriering'],['Resomeren','resomeren'],['Rituelen en tradities','rituelen-tradities'],['Rouwbegeleiding en nazorg','rouwbegeleiding-en-nazorg'],['Rouwcentra','rouwcentra'],['Rouwdrukwerk','rouwdrukwerk'],['Rouwvervoer','rouwvervoer'],['Software en administratie','software-administratie'],['Sprekers en schrijvers','sprekers-schrijvers'],['Stervensbegeleiding','stervensbegeleiding'],['Stichtingen','stichtingen'],['Styling en decoratie','styling-en-decoratie'],['Uitvaartbegeleiding','uitvaartbegeleiding'],['Uitvaartondernemingen','uitvaartondernemingen'],['Uitvaarttips','uitvaarttips'],['Uitvaartverzekeringen','uitvaartverzekeringen'],['Unieke uitvaartlocaties','unieke-uitvaartlocaties'],['Urnen','urnen'],['Vervoer en logistiek','vervoer-en-logistiek'],['Videograaf','videograaf'],['Wade','wade'],['Zorginstellingen','zorginstellingen']];
 
-// Nieuwste artikelen
-var IMG='https://app.uitvaart-platform.nl/_images/';
-var ARTS=[{"t": "Nederland kleinste begraafplaats", "s": "https://uitvaart-platform.nl/artikelen/nederland-kleinste-begraafplaats", "i": "https://uitvaart-platform.nl/foto/artikelen/7b412406e0607805384a755a.webp", "c": "", "d": "2026-10-26", "type": "nieuws"}, {"t": "Bijna 71 jaar getrouwd, zeven uur tussen hun overlijden", "s": "https://uitvaart-platform.nl/artikelen/bijna-71-jaar-getrouwd-zeven-uur-tussen-hun-overlijden", "i": "https://uitvaart-platform.nl/foto/artikelen/221008d668eccc01f4a209ac.webp", "c": "", "d": "2026-10-26", "type": "nieuws"}, {"t": "Laatste wensen vastleggen", "s": "https://uitvaart-platform.nl/artikelen/laatste-wensen-vastleggen", "i": "https://uitvaart-platform.nl/foto/artikelen/8576aec88c333410eb812c83.webp", "c": "", "d": "2026-10-26", "type": "evergreen"}, {"t": "Huis opruimen na overlijden", "s": "https://uitvaart-platform.nl/artikelen/huis-opruimen-na-overlijden", "i": "https://uitvaart-platform.nl/foto/artikelen/f5b9a6f94d3a0f4bfa1ec21c.webp", "c": "", "d": "2026-10-26", "type": "evergreen"}, {"t": "Regel je testament online", "s": "https://uitvaart-platform.nl/artikelen/regel-je-testament-online", "i": "https://uitvaart-platform.nl/foto/artikelen/a72ce596208d873d3563ff93.webp", "c": "", "d": "2026-10-26", "type": "nieuws"}, {"t": "Grafrechten verlengen in Hollands Kroon", "s": "https://uitvaart-platform.nl/artikelen/grafrechten-verlengen-in-hollands-kroon", "i": "https://uitvaart-platform.nl/foto/artikelen/d17df1d3085767b766593ea8.webp", "c": "", "d": "2026-10-26", "type": "nieuws"}, {"t": "Allerzielen: een moment om dierbaren te herdenken", "s": "https://uitvaart-platform.nl/artikelen/allerzielen-een-moment-om-dierbaren-te-herdenken", "i": "https://uitvaart-platform.nl/foto/artikelen/2aed4ec172a9ad44decb3e53.webp", "c": "", "d": "2026-10-26", "type": "nieuws"}, {"t": "Vijf rouwauto's onder de hamer", "s": "https://uitvaart-platform.nl/artikelen/rouwauto-s-onder-de-hamer", "i": "https://uitvaart-platform.nl/foto/artikelen/6b041555e91bff4c9406596c.webp", "c": "", "d": "2026-10-25", "type": "nieuws"}, {"t": "Bloemenmarkt bij begraafplaats in Blankenberge", "s": "https://uitvaart-platform.nl/artikelen/bloemenmarkt-bij-begraafplaats-in-blankenberge", "i": "https://uitvaart-platform.nl/foto/artikelen/ac2260c293bea31c8d9cf7df.jpg", "c": "", "d": "2026-10-25", "type": "nieuws"}, {"t": "Laatste kans voor rondleiding Joodse Begraafplaats Oisterwijk", "s": "https://uitvaart-platform.nl/artikelen/laatste-kans-voor-rondleiding-joodse-begraafplaats-oisterwij", "i": "https://uitvaart-platform.nl/foto/artikelen/942da915a0b7ffc53af707f4.jpg", "c": "", "d": "2026-10-25", "type": "nieuws"}, {"t": "Begraafplaatsen vol: wat nu met oude graven?", "s": "https://uitvaart-platform.nl/artikelen/begraafplaatsen-vol-wat-nu-met-oude-graven", "i": "https://uitvaart-platform.nl/foto/artikelen/e997f1a84ad7789d930f434c.webp", "c": "", "d": "2026-10-22", "type": "evergreen"}, {"t": "Rouw en verlies in een kinderfilm: onderschatten we kinderen?", "s": "https://uitvaart-platform.nl/artikelen/rouw-en-verlies-in-een-kinderfilm-onderschatten-we-kinderen", "i": "https://uitvaart-platform.nl/foto/artikelen/fe27637ec4ec0edf1751316e.webp", "c": "", "d": "2026-10-22", "type": "evergreen"}, {"t": "Huis leegmaken na overlijden: wat moet je regelen?", "s": "https://uitvaart-platform.nl/artikelen/huis-leegmaken-na-overlijden-wat-moet-je-regelen", "i": "https://uitvaart-platform.nl/foto/artikelen/3bbd3176d4256516b59d33cf.webp", "c": "", "d": "2026-10-19", "type": "evergreen"}, {"t": "Opslag na overlijden: spullen tijdelijk opslaan tot de nalatenschap geregeld is", "s": "https://uitvaart-platform.nl/artikelen/opslag-na-overlijden-spullen-tijdelijk-opslaan", "i": "https://uitvaart-platform.nl/foto/artikelen/16966-pexels-karolina-grabowska-4506226.jpg", "c": "", "d": "2026-10-13", "type": "evergreen"}, {"t": "Rouwen om een tv-serie: waarom voelt dat zo echt?", "s": "https://uitvaart-platform.nl/artikelen/rouwen-om-een-tv-serie-waarom-voelt-dat-zo-echt", "i": "https://uitvaart-platform.nl/foto/artikelen/a70f03ca845a188bc208ea7c.webp", "c": "", "d": "2026-10-13", "type": "evergreen"}, {"t": "Wat gebeurt er met je onderneming als je overlijdt?", "s": "https://uitvaart-platform.nl/artikelen/wat-gebeurt-er-met-je-onderneming-als-je-overlijdt", "i": "https://uitvaart-platform.nl/foto/artikelen/a7b39e98ca7db41edd7cc9ae.webp", "c": "", "d": "2026-10-09", "type": "evergreen"}];
+/* ---------- hulpjes ---------- */
+var scherm=document.getElementById('scherm'), balk=document.getElementById('balk'), wortel=document.documentElement;
+function esc(t){ return String(t==null?'':t).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+/* lange woorden krijgen een nette plek om af te breken, voor smalle schermen en grote letters */
+function esz(t){ return esc(t).replace(/(uitvaart|stervens|bereikbaarheids|branche|herinnerings|erfbelasting|adverteer|nabestaanden)(?=[a-z]{6})/gi,'$1&shy;'); }
+function kaal(t){ return String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim(); }
+function u(p){ return /^https?:/.test(p)?p:SITE+p; }
+function lees(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+function zet(k,w){ try{ localStorage.setItem(k,w); }catch(e){} }
+function native(){ var c=window.Capacitor; return !!(c&&(typeof c.isNativePlatform==='function'?c.isNativePlatform():c.isNative)); }
+function isApp(){ var m=function(q){ return !!(window.matchMedia&&window.matchMedia(q).matches); }; return native()||m('(display-mode: standalone)')||m('(display-mode: fullscreen)')||navigator.standalone===true||m('(pointer: coarse)'); }
+function zeg(t){ var z=document.getElementById('zeg'); z.textContent=''; setTimeout(function(){ z.textContent=t; },50); }
 
-// Artikelcategorieen (filteren de artikelenpagina via ?categorie=<slug>, site 3.0)
-var ARTCATS=[['Afscheidskunst','afscheidskunst'],['Asverstrooiing','asverstrooiing'],['Begraafplaats en crematorium','begraafplaats-crematorium'],['Beveiliging','beveiliging'],['Bloemen','bloemen'],['Boedelruiming en ontruiming','boedelruiming-ontruiming'],['Catering','catering'],['Dierenuitvaarten','dierenuitvaarten'],['Dragers','dragers'],['Erfrecht','erfrecht'],['Familiemediation','familiemediation'],['Fotograaf','fotograaf'],['Geurbeleving','geurbeleving'],['Goede doelen','goede-doelen'],['Graf en gedenktekens','graf-gedenktekens'],['Grafzorg','grafzorg'],['Herinneringsproducten','herinneringsproducten'],['Herinneringssieraden','herinneringssieraden'],['Juridisch advies','juridisch-advies'],['Kinderuitvaarten','kinderuitvaarten'],['Kisten en manden','kisten-manden'],['Kleding','kleding'],['Livestreaming','livestreaming'],['Locatie','locatie'],['Makelaar','makelaar'],['Muziek','muziek'],['Nalatenschap','nalatenschap'],['Opbaren en verzorgen','opbaren-verzorging'],['Repatriering','repatriering'],['Resomeren','resomeren'],['Rituelen en tradities','rituelen-tradities'],['Rouwbegeleiding en nazorg','rouwbegeleiding-en-nazorg'],['Rouwcentra','rouwcentra'],['Rouwdrukwerk','rouwdrukwerk'],['Rouwvervoer','rouwvervoer'],['Software en administratie','software-administratie'],['Sprekers en schrijvers','sprekers-schrijvers'],['Stervensbegeleiding','stervensbegeleiding'],['Stichtingen','stichtingen'],['Styling en decoratie','styling-en-decoratie'],['Uitvaartbegeleiding','uitvaartbegeleiding'],['Uitvaartondernemingen','uitvaartondernemingen'],['Uitvaarttips','uitvaarttips'],['Uitvaartverzekeringen','uitvaartverzekeringen'],['Unieke uitvaartlocaties','unieke-uitvaartlocaties'],['Urnen','urnen'],['Vervoer en logistiek','vervoer-en-logistiek'],['Videograaf','videograaf'],['Wade','wade'],['Zorginstellingen','zorginstellingen']];
-
-// menu structuur
-var MENU=[['home','Start','over'],['regelen','Uitvaart regelen','regelen'],['tools','Tools en hulpmiddelen','tools'],['kennis','Kennisbank','kennis'],['artikelen','Artikelen','book'],['gids','Bedrijvengids','gids'],['rouw','Rouw en steun','rouw'],['erf','Nalatenschap en erfrecht','erf'],['agenda','Agenda','agenda'],['uitgaves','Onze uitgaves','uitgaves'],['b2b','Voor professionals','b2b'],['over','Over ons','over']];
-
-// ===== HELPERS =====
-function esc(s){return s;}
-function rowHtml(it){
-  if(it.head){ return '<div class="sub-t">'+it.head+'</div>'; }
-  if(it.btn){ return '<button class="hub-cta" onclick="openTool(\''+it.tool+'\',\''+it.l.replace(/'/g,'')+'\')"><span class="hci">'+I.tools+'</span><span class="hcl">'+it.l+'</span><span class="hca">&#8594;</span></button>'; }
-  var onclick, right;
-  if(it.tool){ onclick="openTool('"+it.tool+"','"+it.l.replace(/'/g,'')+"')"; right=I.tools; }
-  else if(it.screen){ onclick="openScreen('"+it.screen+"')"; right=''; }
-  else { onclick="openExt('"+u(it.p)+"')"; right=I.ext; }
-  return '<button class="row" onclick="'+onclick+'"><span class="ic">'+(I[it.ic]||I.book)+'</span><span class="tx"><h3>'+it.l+'</h3>'+(it.s?'<p>'+it.s+'</p>':'')+'</span><span class="ext">'+right+'</span></button>';
+/* ---------- pagina's van de website openen, in de app zelf ---------- */
+function isPlatform(url){ try{ return /(^|\.)uitvaart-platform\.nl$/.test(new URL(url,location.href).hostname); }catch(e){ return false; } }
+/* bron=app: de site toont de app-weergave. appv: vanaf versie 2 hoort daar de nieuwe balk bij. */
+function metAppBron(url){
+  try{
+    var x=new URL(url,location.href); x.searchParams.set('bron','app'); x.searchParams.set('appv',APPV); x.searchParams.set('tekst',String(tekstmaat()));
+    return x.toString();
+  }catch(e){ return url; }
 }
-// Aanpak B: pagina's van uitvaart-platform.nl openen in de app zelf (zelfde venster),
-// met ?bron=app zodat de site weet dat hij in de app draait en een terugknop toont.
-// Andere domeinen gaan zoals voorheen naar een apart venster.
-function isPlatformUrl(url){ try{ var h=new URL(url, location.href).hostname; return /(^|\.)uitvaart-platform\.nl$/.test(h); }catch(e){ return false; } }
-function metAppBron(url){ try{ var x=new URL(url, location.href); x.searchParams.set('bron','app'); return x.toString(); }catch(e){ return url; } }
-window.openExt=function(url){
-  if(isPlatformUrl(url)){ location.href=metAppBron(url); return; }
+function openExt(url){
+  url=u(url);
+  if(navigator.onLine===false){ venster('info','Je hebt geen internet','Deze pagina opent zodra je weer verbinding hebt. Het menu kun je gewoon blijven bekijken.'); return; }
+  if(isPlatform(url)){ bewaar(); onthoudBezoek(url); location.href=metAppBron(url); return; }
   window.open(url,'_blank','noopener');
-};
-// Ook gewone links (<a target="_blank">) naar het platform in de app openen
-// Vanaf de website terug naar een vast scherm van de app: #scherm=regelen|tools|kennis|gids|start
-function openSchermUitHash(){
-  var m=(location.hash||'').match(/scherm=([a-z]+)/); if(!m) return;
-  var k=m[1];
-  try{
-    if(k==='gids' && window.openGids) openGids('tab');
-    else if((k==='regelen'||k==='tools'||k==='kennis') && window.openHub) openHub(k,'tab');
-    else if(window.goHome) goHome();
-  }catch(e){}
-  try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){}
 }
-window.addEventListener('load', function(){ setTimeout(openSchermUitHash, 50); });
-window.addEventListener('hashchange', openSchermUitHash);
-document.addEventListener('click', function(e){
-  var a=e.target && e.target.closest ? e.target.closest('a[href]') : null;
-  if(!a) return;
-  var href=a.getAttribute('href')||'';
-  if(href.indexOf('http')===0 && isPlatformUrl(href)){ e.preventDefault(); window.openExt(href); }
-}, true);
-window.openTool=function(url,title){
-  var back='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 5-7 7 7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  var h='<div class="hd simple"><button class="back" onclick="openHub(\'tools\',\'tab\')">'+back+'</button><div><h1>'+title+'</h1><div class="sub">Volledige tool, in de app</div></div></div>';
-  h+='<div class="toolwrap"><iframe src="'+url+'" title="'+title+'" loading="lazy" referrerpolicy="no-referrer"></iframe></div>';
-  document.getElementById('scr-tool').innerHTML=h;
-  showScr('tool','tools');
-};
+window.openExt=openExt;
 
-// ===== HOME =====
-function renderHome(){
-  var h='';
-  h+='<div class="hd"><div class="hrow"><span class="bf">'+BFLY+'</span><div><h1>Uitvaart-Platform</h1><div class="sub">Alles rond afscheid, rouw en nalatenschap</div></div><button class="menu" onclick="openMenu()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/></svg></button></div></div>';
-  h+='<div class="pad">';
-  h+='<div class="b2b" style="margin:0 0 18px"><span class="bfwm">'+BFLY+'</span><h3>Het Vlinderkompas</h3><p>Vertel in je eigen woorden wat er speelt. Het kompas wijst je de weg.</p><a class="btn" onclick="openExt(\''+u('/vlinderkompas')+'\')">Start het kompas</a></div>';
-  h+='<div class="sect-t">Waar kunnen we mee helpen</div>';
-  h+='<div class="grid2">';
-  [['regelen','Uitvaart regelen','Stappenplan en kosten'],['tools','Tools','Reken en kies'],['kennis','Kennisbank','500+ vragen'],['gids','Bedrijvengids','Vind een specialist'],['rouw','Rouw en steun','Ook voor kinderen'],['erf','Nalatenschap','Erfrecht en erfenis']].forEach(function(t){
-    var on = (t[0]==='gids')?"openGids()":"openHub('"+t[0]+"')";
-    h+='<button class="tile" onclick="'+on+'"><span class="ic">'+I[t[0]]+'</span><h3>'+t[1]+'</h3><p>'+t[2]+'</p></button>';
-  });
-  h+='</div>';
-  // artikelen
-  h+='<div class="sect-t"><span>Laatste nieuws <span class="livebadge"><span class="livedot"></span>nieuw</span></span><a onclick="openExt(\''+u('/nieuws')+'\')">Alles</a></div>';
-  h+='<div class="carousel" id="carousel"><div class="car-track" id="car-track"></div><div class="car-dots" id="car-dots"></div></div>';
-  // goed om te weten (evergreen); verborgen zolang de feed nog geen evergreen-artikelen levert
-  h+='<div id="gtw-blok" style="display:none"><div class="sect-t"><span>Goed om te weten</span><a onclick="openExt(\''+u('/artikelen')+'\')">Alles</a></div><div class="hscroll" id="gtw"></div></div>';
-  // uitgaves
-  h+='<div class="sect-t">Onze uitgaves</div>';
-  h+=prodCard('tpg','The Perfect Goodbye','Nabestaandendossier','Leg samen alles vast voor je nabestaanden, een tastbaar naslagwerk.',SITE+'/winkel/the-perfect-goodbye','Bestel het dossier');
-  h+=prodCard('ui','Uitvaart-Inside','Glossy magazine','Het magazine over afscheid, met verhalen, inspiratie en achtergrond.',SITE+'/winkel/uitvaart-inside-5e','Bestel het magazine');
-  // b2b
-  h+='<div class="sect-t">Voor ondernemers</div>';
-  h+='<div class="b2b"><span class="bfwm">'+BFLY+'</span><h3>Zet jouw organisatie in de app</h3><p>Word zichtbaar bij duizenden nabestaanden die op zoek zijn naar de juiste specialist.</p><button class="btn" onclick="openHub(\'b2b\')">Meer weten</button></div>';
-  // trust
-  h+='<a class="trust" onclick="openExt(\''+u('/geciteerd-door-overheid')+'\')">'+I.cite+'<span>Onafhankelijk en betrouwbaar, geciteerd door de overheid.</span></a>';
-  h+='<div class="footlinks"><a onclick="openHub(\'over\')">Over ons</a><span>·</span><a onclick="openExt(\''+u('/contact')+'\')">Contact</a><span>·</span><a onclick="openExt(\''+u('/privacy-en-cookieverklaring')+'\')">Privacy</a><span>·</span><a onclick="openExt(\''+u('/algemene-voorwaarden')+'\')">Voorwaarden</a></div>';
-  h+='<div class="foot">Uitvaart-Platform.nl · KVK: 77982738<br>Onafhankelijk en betrouwbaar</div>';
-  h+='</div>';
-  document.getElementById('scr-home').innerHTML=h;
-}
-function artCard(a){
-  return '<a class="artcard" onclick="openExt(\''+u(a.s)+'\')"><div class="img" style="background-image:url(\''+a.i+'\')"><span class="cat">'+a.c+'</span></div><div class="c"><h3>'+a.t+'</h3><div class="date">'+a.d+'</div></div></a>';
-}
-// Covers: vervang het bestand op GitHub en elke app toont direct de nieuwe editie
-var COVERS={tpg:'https://uitvaart-platform.app/cover-tpg.jpg', ui:'https://uitvaart-platform.app/cover-ui.jpg'};
-function prodCard(cls,title,kind,desc,url,btn){
-  var cov=COVERS[cls]?'<img src="'+COVERS[cls]+'" alt="Cover '+title+'" loading="lazy" onerror="this.remove()">':'';
-  return '<div class="prod '+cls+'"><div class="bk">'+I.book+cov+'</div><div class="c"><h3>'+title+'</h3><div class="pr">'+kind+'</div><p>'+desc+'</p><a class="btn" href="'+url+'" target="_blank" rel="noopener">'+I.ext+' '+btn+'</a></div></div>';
+/* ---------- tekstgrootte ---------- */
+function tekstmaat(){ var n=parseInt(lees('uvp-textsize'),10); return n===2||n===3?n:1; }
+function pasTekst(){
+  var n=tekstmaat(); wortel.style.fontSize=(n===3?20:n===2?18:16)+'px';
+  wortel.classList.toggle('groot-2',n===2); wortel.classList.toggle('groot-3',n===3);
 }
 
-// ===== HUB =====
-function renderHub(key){
-  var sec=SECTIONS[key]; if(!sec)return;
-  var h='<div class="hd simple"><button class="back" onclick="goHome()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 5-7 7 7 7" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div><h1>'+sec.title+'</h1><div class="sub">'+sec.sub+'</div></div></div>';
-  h+='<div class="pad">';
-  if(sec.intro) h+='<p class="intro">'+sec.intro+'</p>';
-  if(sec.cta){
-    h+='<div class="b2b"><span class="bfwm">'+BFLY+'</span><h3>Jouw organisatie in de app</h3><p>Bereik nabestaanden op het moment dat zij een specialist zoeken. Meld je aan en word zichtbaar.</p><a class="btn" href="'+u('/registreren?soort=ondernemer')+'" target="_blank" rel="noopener">Aanmelden</a></div>';
+/* ---------- bouwstenen ---------- */
+function rg(l){ return '<a class="rg" href="'+esc(u(l[1]))+'"><span>'+esz(l[0])+(l[2]?'<small>'+esc(l[2])+'</small>':'')+'</span>'+I('re')+'</a>'; }
+function regel(ic,t,p){ return '<a class="regel" href="'+esc(u(p))+'"><span class="ic">'+I(ic)+'</span><span>'+esz(t)+'</span><span class="pj">'+I('re')+'</span></a>'; }
+function azRijen(lijst,pad){
+  var vorig='';
+  return lijst.map(function(c){ var l=c[0].charAt(0), e=l===vorig?'':l; vorig=l; return '<a class="regel" href="'+esc(u(pad+c[1]))+'"><em aria-hidden="true">'+e+'</em><span>'+esz(c[0])+'</span><span class="pj">'+I('re')+'</span></a>'; }).join('');
+}
+function groepen(d){
+  return (d.p?'<p class="uitleg">'+esc(d.p)+'</p>':'')+d.g.map(function(g){
+    return (g[0]?'<p class="tk">'+esc(g[0])+'</p>':'')+g[1].map(function(l){
+      if(l[1]!=='@artikelen') return rg(l);
+      return '<button type="button" class="rg" data-klap="artikelen" aria-expanded="false" aria-controls="v-artikelen"><span>'+esc(l[0])+'</span>'+I('om')+'</button><div id="v-artikelen" hidden>'+ARTCATS.map(function(c){ return rg([c[0],'/artikelen?categorie='+c[1]]); }).join('')+'</div>';
+    }).join('');
+  }).join('');
+}
+function sitBlok(){
+  return '<h2>Wat speelt er bij jou?</h2><div class="sit">'+SITUATIES.map(function(s,n){
+    return '<button type="button" data-open="s'+n+'" aria-expanded="false" aria-controls="v-sit"><img alt="" src="beeld/'+s.f+'.webp" width="320" height="213"><span>'+esc(s.t)+'</span></button>';
+  }).join('')+'</div><div class="los" id="v-sit" hidden></div>';
+}
+function zoekveld(id,tekst){ return '<form class="zoek" role="search" data-zoek="'+id+'">'+I('zoek')+'<input type="search" id="'+id+'" placeholder="'+tekst+'" aria-label="'+tekst+'" enterkeyhint="search" autocomplete="off" autocapitalize="none"></form>'; }
+
+/* ---------- schermen ---------- */
+var S={};
+S.start={titel:'Start', breed:1, html:function(){
+  return '<header class="kop"><h1 class="alleen-voorlezen" tabindex="-1">Uitvaart-Platform.nl</h1><span class="logo">'+VLINDER+'</span><button type="button" data-doe="zoeken" aria-label="Zoeken">'+I('zoek')+'</button><a href="'+SITE+'/winkelmand" aria-label="Winkelmand">'+I('kar')+'</a><a class="account" href="'+SITE+'/inloggen" aria-label="Inloggen of mijn account">'+I('mens')+'</a></header>'
+  +'<section class="blok"><span class="vlinder">'+VLINDER+'</span><h2>Het Vlinderkompas</h2><p>Vertel in je eigen woorden wat er speelt. Het kompas wijst je de weg.</p><a class="knop" href="'+SITE+'/vlinderkompas">Start het kompas</a></section>'
+  +sitBlok()
+  +'<div class="koprij"><h2>Laatste nieuws</h2><a href="'+SITE+'/nieuws" aria-label="Al het nieuws">Alles'+I('re')+'</a></div><div id="nieuws"></div>'
+  +'<div id="weten" hidden><div class="koprij"><h2>Goed om te weten</h2><a href="'+SITE+'/artikelen" aria-label="Alle artikelen">Alles'+I('re')+'</a></div><div class="schuif" id="weten-lijst"></div></div>'
+  +'<h2>Onze uitgaves</h2><div class="uitg">'
+  +uitgave('cover-tpg.jpg','The Perfect Goodbye','Nabestaandendossier','Leg samen alles vast voor je nabestaanden, in een tastbaar naslagwerk.','/winkel/the-perfect-goodbye','Bestel het dossier')
+  +uitgave('cover-ui.jpg','Uitvaart-Inside','Glossy magazine','Het magazine over afscheid, met verhalen, inspiratie en achtergrond.','/winkel/uitvaart-inside-5e','Bestel het magazine')
+  +'</div><h2>Voor ondernemers</h2><section class="blok"><span class="vlinder">'+VLINDER+'</span><h2>Zet jouw organisatie in de app</h2><p>Word zichtbaar bij mensen die een specialist zoeken.</p><button type="button" class="knop" data-doe="ondernemers">Meer weten</button></section>'
+  +'<div class="rij" style="margin-top:12px">'+regel('doc','Onafhankelijk en betrouwbaar, geciteerd door de overheid','/geciteerd-door-overheid')+'</div>'
+  +'<p class="voet"><b>Uitvaart-Platform.nl</b><br>Hét platform voor uitvaart, afscheid, rouw en nalatenschap<br>KvK 77982738</p>';
+}, na:function(){ toonNieuws(); }};
+function uitgave(f,t,s,p,l,k){ return '<div class="boek"><img src="'+COVERS+f+'" alt="Omslag van '+t+'" width="88" height="118" data-reserve="'+f+'"><div><h3>'+t+'</h3><small>'+s+'</small><p>'+p+'</p><a class="knop" href="'+SITE+l+'">'+k+'</a></div></div>'; }
+/* de iPhone-app haalt de omslagen van het web, zodat een nieuwe editie meteen zichtbaar is */
+var COVERS=native()?'https://uitvaart-platform.app/':'';
+
+S.tools={titel:'Handige tools', html:function(){
+  return '<h1 class="kop1" tabindex="-1">Handige tools</h1><p class="sub">Reken, plan en vink af.</p><div class="rij">'+TOOLS.map(function(t){ return regel(t[0],t[1],t[2]); }).join('')+'</div>';
+}};
+S.gids={titel:'Bedrijvengids', breed:1, html:function(){
+  return '<h1 class="kop1" tabindex="-1">Bedrijvengids</h1><p class="sub">Vind een specialist bij jou in de buurt.</p>'+zoekveld('zoek-gids','Zoek een specialist of plaats')
+  +'<div id="gids-uit" aria-live="polite" hidden></div><div id="gids-alles"><h2>Populair</h2><div class="rij">'+POPULAIR.map(function(c){ return regel(c[0],c[1],'/bedrijven/'+c[2]); }).join('')+'</div>'
+  +'<h2>Alle categorieën</h2><div class="rij az">'+azRijen(CATS,'/bedrijven/')+'</div>'
+  +'<section class="blok" style="margin-top:22px"><span class="vlinder">'+VLINDER+'</span><h2>Hier ook vindbaar zijn?</h2><p>Zet jouw organisatie in de gids en word gevonden door nabestaanden.</p><a class="knop" href="'+SITE+'/registreren?soort=ondernemer">Aanmelden</a></section></div>';
+}, na:function(st){ if(st.z){ document.getElementById('zoek-gids').value=st.z; zoekGids(st.z); } }};
+S.menu={titel:'Menu', html:function(){
+  return '<h1 class="alleen-voorlezen" tabindex="-1">Menu</h1>'+zoekveld('zoek-alles','Zoek op het platform')+sitBlok()
+  +'<h2>Direct naar</h2><div class="dir">'+DIRECT.map(function(d){ return '<a href="'+u(d[2])+'">'+I(d[0])+'<span>'+d[1]+'</span></a>'; }).join('')+'</div>'
+  +'<h2>Alle onderwerpen</h2><div class="rij">'+ONDERWERPEN.map(function(d,n){ return '<div><button type="button" class="regel vet" data-open="o'+n+'" aria-expanded="false" aria-controls="v-o'+n+'"><span class="ic">'+I(d.i)+'</span><span>'+esc(d.t)+'</span><span class="pj">'+I('om')+'</span></button><div class="vak" id="v-o'+n+'" hidden></div></div>'; }).join('')+'</div>'
+  +'<h2>App en contact</h2><div class="rij"><div id="meld-rij" hidden><button type="button" class="regel" role="switch" aria-checked="false" id="meld-knop"><span class="ic">'+I('bell')+'</span><span>Meldingen</span><span class="schakel"></span></button><p class="hulp" id="meld-hulp" hidden></p></div>'
+  +'<div class="regel tg" role="group" aria-label="Tekstgrootte"><span class="ic">'+I('aa')+'</span><span>Tekstgrootte</span><div class="maten">'+[['Gewoon',14],['Groter',17],['Grootst',21]].map(function(m,n){ return '<button type="button" data-maat="'+(n+1)+'" aria-label="'+m[0]+'" aria-pressed="'+(tekstmaat()===n+1)+'" style="font-size:'+m[1]+'px">A</button>'; }).join('')+'</div></div></div>'
+  +'<div class="dir wit"><a href="'+SITE+'/contact">'+I('bel')+'<span>Contact</span></a><button type="button" data-open="over" aria-expanded="false" aria-controls="v-over">'+I('info')+'<span>Over ons</span></button><a href="'+SITE+'/privacy-en-cookieverklaring">'+I('slot')+'<span>Privacy</span></a><a href="'+SITE+'/algemene-voorwaarden">'+I('doc')+'<span>Voorwaarden</span></a><a href="'+SITE+'/agenda">'+I('plan')+'<span>Agenda</span></a><a href="'+SITE+'/privacy-en-cookieverklaring#cookievoorkeuren">'+I('lijst')+'<span>Cookies</span></a></div><div class="los" id="v-over" hidden></div>';
+}, na:function(){ if(window.upMeldingen) window.upMeldingen.toon(); }};
+
+/* ---------- uitklappen: er is er altijd maar een open ---------- */
+function inhoudVan(k){ return k==='over'?OVER.map(rg).join(''):groepen(k.charAt(0)==='s'?SITUATIES[+k.slice(1)]:ONDERWERPEN[+k.slice(1)]); }
+function klap(k,zonderScroll){
+  var knop=scherm.querySelector('[data-open="'+k+'"]'); if(!knop) return;
+  var was=knop.getAttribute('aria-expanded')==='true';
+  [].forEach.call(scherm.querySelectorAll('[data-open]'),function(b){ b.setAttribute('aria-expanded','false'); var v=document.getElementById(b.getAttribute('aria-controls')); v.hidden=true; v.innerHTML=''; });
+  nu.o=was?'':k;
+  if(!was){
+    var vak=document.getElementById(knop.getAttribute('aria-controls'));
+    knop.setAttribute('aria-expanded','true'); vak.innerHTML=inhoudVan(k); vak.hidden=false;
+    if(!zonderScroll) inBeeld(knop,vak);
   }
-  sec.items.forEach(function(it){ it.ic=sec.icon; h+=rowHtml(it); });
-  h+='</div>';
-  document.getElementById('scr-hub').innerHTML=h;
+  if(!zonderScroll) bewaar();
+}
+function inBeeld(kop,vak){
+  var r=kop.getBoundingClientRect(), v=vak.getBoundingClientRect(), hoog=innerHeight-92;
+  if(r.top>=0&&v.bottom<=hoog) return;
+  var rust=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+  window.scrollBy({top:Math.min(r.top-14,Math.max(v.bottom-hoog+12,r.top<14?r.top-14:0)),behavior:rust?'auto':'smooth'});
 }
 
-// ===== GIDS =====
-function renderGids(){
-  var h='<div class="hd"><div class="hrow"><span class="bf">'+BFLY+'</span><div><h1>Bedrijvengids</h1><div class="sub">De juiste specialist bij jou in de buurt</div></div></div></div>';
-  h+='<div class="pad">';
-  h+='<div class="b2b" style="margin:0 0 18px"><span class="bfwm">'+BFLY+'</span><h3>Het Vlinderkompas</h3><p>Vertel wat er speelt en het kompas wijst je de weg naar de juiste specialist.</p><a class="btn" onclick="openExt(\''+u('/vlinderkompas')+'\')">Start het kompas</a></div>';
-  h+='<div class="searchbar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5" stroke-linecap="round"/></svg><span>Zoek een categorie of specialist</span></div>';
-  h+='<div class="sect-t">Populair</div><div class="cats">';
-  POP.forEach(function(c){ h+='<a class="catbtn" onclick="openExt(\''+u('/bedrijven/'+c[1])+'\')"><span class="d"></span>'+c[0]+'</a>'; });
-  h+='</div>';
-  h+='<div class="sect-t">Alle categorieen</div><div class="cats">';
-  CATS.forEach(function(c){ h+='<a class="catbtn" onclick="openExt(\''+u('/bedrijven/'+c[1])+'\')"><span class="d"></span>'+c[0]+'</a>'; });
-  h+='</div>';
-  h+='<div class="b2b" style="margin-top:18px"><span class="bfwm">'+BFLY+'</span><h3>Hier ook vindbaar zijn?</h3><p>Zet jouw organisatie in de gids en word gevonden door nabestaanden.</p><a class="btn" href="'+u('/registreren?soort=ondernemer')+'" target="_blank" rel="noopener">Aanmelden</a></div>';
-  h+='</div>';
-  document.getElementById('scr-gids').innerHTML=h;
+/* ---------- van scherm wisselen, met een terugknop die klopt ---------- */
+var nu={s:'start'};
+function bewaar(){ nu.y=Math.round(window.scrollY); try{ history.replaceState(nu,''); }catch(e){} }
+function toon(st,stil){
+  if(!st||!S[st.s]) st={s:'start'};
+  nu={s:st.s,o:st.o||'',y:st.y||0,z:st.z||'',in:st.in||0};
+  var d=S[nu.s];
+  scherm.className='scherm'+(d.breed?' breed':''); scherm.innerHTML=d.html(); void scherm.offsetWidth; scherm.classList.add('in');
+  document.title=(nu.s==='start'?'':d.titel+' · ')+'Uitvaart-Platform.nl';
+  if(d.na) d.na(nu);
+  if(nu.o) klap(nu.o,1);
+  tekenBalk(); wortel.classList.remove('weg');
+  window.scrollTo(0,nu.y);
+  if(!stil){ var h=scherm.querySelector('h1'); if(h) h.focus({preventScroll:true}); }
+}
+function ga(s,extra){
+  if(s===nu.s&&!extra){ window.scrollTo({top:0,behavior:'smooth'}); return; }
+  bewaar();
+  var st=Object.assign({s:s,in:1},extra||{});
+  try{ history.pushState(st,''); }catch(e){}
+  toon(st);
+}
+function terug(){ if(nu.in||history.length>1) history.back(); else ga('start'); }
+window.addEventListener('popstate',function(e){ if(!/scherm=/.test(location.hash)) { sluitVenster(); toon(e.state); } });
+
+/* vanaf de website terug naar een vast scherm: #scherm=start, menu, tools, gids; regelen en kennis zijn de oude namen */
+function uitHash(){
+  var m=/scherm=([a-z]+)/.exec(location.hash||''); if(!m) return null;
+  var st={start:{s:'start'},menu:{s:'menu'},tools:{s:'tools'},gids:{s:'gids'},regelen:{s:'menu',o:'s0'},kennis:{s:'menu',o:'o5'}}[m[1]]||{s:'start'};
+  if(m[1]==='shop'){ location.replace(metAppBron(SITE+'/winkel')); }
+  try{ history.replaceState(st,'',location.pathname+location.search); }catch(e){}
+  return st;
+}
+window.addEventListener('hashchange',function(){ var st=uitHash(); if(st) toon(st); });
+window.addEventListener('pagehide',bewaar);
+
+function tekenBalk(){
+  var a=nu.s, kruis=a==='menu'||a==='tools';
+  function k(n,i,t){ return '<button type="button" data-ga="'+n+'"'+(a===n?' aria-current="page"':'')+'>'+I(i)+'<span>'+t+'</span></button>'; }
+  balk.innerHTML=k('start','huis','Start')+k('tools','calc','Tools')
+    +'<button type="button" class="menu" data-doe="menu" aria-label="'+(a==='menu'?'Menu sluiten':kruis?'Tools sluiten':'Menu openen')+'"><i>'+I(kruis?'kruis':'menu')+'</i></button>'
+    +k('gids','zoek','Gids')+'<a href="'+SITE+'/winkel">'+I('tas')+'<span>Shop</span></a>';
 }
 
-// ===== ARTIKELEN =====
-// De feed levert per artikel type "nieuws" of "evergreen". Oudere feeds hebben geen type:
-// dan geldt alles als nieuws (zo werkt de app met de oude en de nieuwe feed).
-function alsNieuws(list){ return (list||[]).filter(function(a){ return !a.type || a.type==='nieuws'; }); }
-function alsEvergreen(list){ return (list||[]).filter(function(a){ return a.type==='evergreen'; }); }
-var MAANDEN=['jan','feb','mrt','apr','mei','jun','jul','aug','sep','okt','nov','dec'];
-function fmtDatum(d){
-  var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(d||''); if(!m) return d||'';
-  return parseInt(m[3],10)+' '+MAANDEN[parseInt(m[2],10)-1]+' '+m[1];
-}
-function escH(t){ return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
-function articleCard(a){
-  var url=(a.s&&a.s.indexOf('http')===0)?a.s:u(a.s||'');
-  var cat=a.c?'<span class="acat">'+a.c+'</span>':'';
-  var img=a.i?'<div class="aimg">'+cat+'<img src="'+a.i+'" alt="" loading="lazy" onerror="this.style.display=\'none\'"></div>':'';
-  var dat=a.d?'<div class="ad">'+fmtDatum(a.d)+'</div>':'';
-  return '<button class="acard" onclick="openExt(\''+url+'\')">'+img+'<div class="abody"><h3>'+a.t+'</h3>'+dat+'</div></button>';
-}
-function renderArtikelen(){
-  var back='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 5-7 7 7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  var h='<div class="hd simple"><button class="back" onclick="goHome()">'+back+'</button><div><h1>Artikelen</h1><div class="sub">Blader door onze artikelen</div></div></div>';
-  h+='<div class="pad">';
-  h+='<p class="intro">Lees onze artikelen over uitvaart, rouw en nalatenschap. Tik op een artikel om het te lezen op het platform.</p>';
-  var nw=alsNieuws(ARTS), ev=alsEvergreen(ARTS);
-  h+='<div class="sect-t">Laatste nieuws</div>';
-  h+='<div class="alist">';
-  nw.forEach(function(a){ h+=articleCard(a); });
-  h+='</div>';
-  if(ev.length){
-    h+='<div class="sect-t">Goed om te weten</div>';
-    h+='<div class="alist">';
-    ev.forEach(function(a){ h+=articleCard(a); });
-    h+='</div>';
+/* ---------- tikken ---------- */
+document.addEventListener('click',function(e){
+  var t=e.target&&e.target.closest?e.target.closest('a[href],[data-ga],[data-open],[data-klap],[data-doe],[data-maat]'):null; if(!t) return;
+  if(t.tagName==='A'){ if(/^https?:/.test(t.getAttribute('href'))){ e.preventDefault(); openExt(t.href); } return; }
+  var d=t.dataset;
+  if(d.ga) ga(d.ga);
+  else if(d.open) klap(d.open);
+  else if(d.klap){ var o=t.getAttribute('aria-expanded')==='true'; t.setAttribute('aria-expanded',String(!o)); t.nextElementSibling.hidden=o; }
+  else if(d.maat){ zet('uvp-textsize',d.maat); pasTekst(); [].forEach.call(t.parentNode.children,function(b){ b.setAttribute('aria-pressed',String(b===t)); }); t.scrollIntoView({block:'center'}); }
+  else if(d.doe==='menu'){ if(nu.s==='menu'||nu.s==='tools') terug(); else ga('menu'); }
+  else if(d.doe==='zoeken'){ ga('menu'); document.getElementById('zoek-alles').focus(); }
+  else if(d.doe==='ondernemers'){ ga('menu',{o:'o7'}); var b=scherm.querySelector('[data-open="o7"]'); window.scrollTo(0,b.getBoundingClientRect().top+scrollY-14); }
+});
+document.addEventListener('keydown',function(e){ if(e.key==='Escape'){ if(!sluitVenster()&&nu.s==='menu') terug(); } });
+document.addEventListener('error',function(e){ var f=e.target; if(f&&f.tagName==='IMG'){ if(f.dataset.reserve&&!f.dataset.op){ f.dataset.op=1; f.src=f.dataset.reserve; } else f.style.visibility='hidden'; } },true);
+
+/* ---------- zoeken ---------- */
+document.addEventListener('submit',function(e){
+  var f=e.target; if(!f.dataset||!f.dataset.zoek) return; e.preventDefault();
+  var veld=f.querySelector('input'), w=veld.value.trim(); if(!w) return;
+  veld.blur();
+  if(f.dataset.zoek==='zoek-alles') openExt('/artikelen?q='+encodeURIComponent(w));
+  else { var eerste=document.querySelector('#gids-uit a'); if(eerste) openExt(eerste.getAttribute('href')); }
+});
+document.addEventListener('input',function(e){ if(e.target.id==='zoek-gids'){ nu.z=e.target.value; zoekGids(nu.z); } });
+function zoekGids(w){
+  var uit=document.getElementById('gids-uit'), alles=document.getElementById('gids-alles'), k=kaal(w);
+  alles.hidden=!!k; uit.hidden=!k; if(!k){ uit.innerHTML=''; return; }
+  var raak=CATS.filter(function(c){ return (' '+kaal(c[0])).indexOf(k)>=0; });
+  raak.sort(function(a,b){ return (kaal(b[0]).indexOf(k)===0)-(kaal(a[0]).indexOf(k)===0); });
+  var h=raak.map(function(c){ return regel('zoek',c[0],'/bedrijven/'+c[1]); });
+  /* "bloemen zwolle": eerst een categorie, daarna een plaats */
+  var delen=w.trim().split(/\s+/), samen=[];
+  for(var i=delen.length-1;i>0&&!samen.length;i--){
+    var c1=kaal(delen.slice(0,i).join(' ')), pl=delen.slice(i).join(' ').replace(/^in\s+/i,'');
+    if(c1.length>2&&pl.length>1) samen=CATS.filter(function(c){ return kaal(c[0]).indexOf(c1)===0; }).slice(0,3).map(function(c){ return regel('pin',c[0]+' rond '+hoofd(pl),'/bedrijven/'+c[1]+'?plaats='+encodeURIComponent(pl)); });
   }
-  h+='<a class="btn wide" href="'+u('/artikelen')+'" target="_blank" rel="noopener">'+I.ext+' Alle artikelen bekijken</a>';
-  h+='<div class="sect-t">Blader per categorie</div>';
-  h+='<div class="acats">';
-  ARTCATS.forEach(function(c){ h+='<a class="achip" onclick="openExt(\''+u('/artikelen?categorie='+c[1])+'\')">'+c[0]+'</a>'; });
-  h+='</div>';
-  h+='</div>';
-  document.getElementById('scr-artikelen').innerHTML=h;
+  if(!samen.length&&k.length>1) h.push(regel('pin','Zoek ondernemers rond '+hoofd(w.trim()),'/bedrijvengids?plaats='+encodeURIComponent(w.trim())));
+  uit.innerHTML='<h2>Gevonden</h2><div class="rij">'+(samen.concat(h).join('')||'<p class="leeg">Typ nog een letter.</p>')+'</div>';
+}
+function hoofd(t){ return t.charAt(0).toUpperCase()+t.slice(1); }
+
+/* ---------- nieuws ---------- */
+var FEED_KEY='uvp-feed', FEED_BRONNEN=[SITE+'/artikelen-feed.json','https://uitvaart-platform.app/articles.json'], MAANDEN=['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'];
+var feed=[]; try{ feed=JSON.parse(lees(FEED_KEY)||'[]')||[]; }catch(e){}
+function datum(d){ var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(d||''); return m?'<time datetime="'+m[0]+'">'+(+m[3])+' '+MAANDEN[m[2]-1]+' '+m[1]+'</time>':''; }
+function toonNieuws(){
+  var n=document.getElementById('nieuws'); if(!n) return;
+  var nw=feed.filter(function(a){ return !a.type||a.type==='nieuws'; }), ev=feed.filter(function(a){ return a.type==='evergreen'; });
+  function foto(a,laat){ return a.i?'<img alt="" src="'+esc(u(a.i))+'"'+(laat?' loading="lazy"':'')+'>':''; }
+  if(!nw.length) n.innerHTML='<p class="stil">'+(navigator.onLine===false?'Je hebt geen internet. Het laatste nieuws staat hier zodra je weer verbinding hebt.':'Het laatste nieuws wordt opgehaald.')+'</p>';
+  else n.innerHTML='<div class="duo"><a class="groot" href="'+esc(u(nw[0].s))+'">'+foto(nw[0])+'<span><b>'+esc(nw[0].t)+'</b>'+datum(nw[0].d)+'</span></a><div class="rij onder">'+nw.slice(1,5).map(function(a){ return '<a class="klein" href="'+esc(u(a.s))+'">'+foto(a,1)+'<span><b>'+esc(a.t)+'</b>'+datum(a.d)+'</span></a>'; }).join('')+'</div></div>';
+  document.getElementById('weten').hidden=!ev.length;
+  document.getElementById('weten-lijst').innerHTML=ev.map(function(a){ return '<a class="kaart" href="'+esc(u(a.s))+'">'+foto(a,1)+'<b>'+esc(a.t)+'</b></a>'; }).join('');
+}
+function haalFeed(i){
+  i=i||0; if(i>=FEED_BRONNEN.length) return;
+  fetch(FEED_BRONNEN[i]+'?t='+Date.now()).then(function(r){ return r.ok?r.json():null; }).then(function(j){
+    if(!j||!j.length||!j[0].t) throw 0;
+    var w=JSON.stringify(j); if(w!==JSON.stringify(feed)){ feed=j; zet(FEED_KEY,w); if(nu.s==='start') toonNieuws(); }
+  }).catch(function(){ haalFeed(i+1); });
+}
+document.addEventListener('visibilitychange',function(){ if(!document.hidden) haalFeed(); });
+window.addEventListener('online',function(){ haalFeed(); });
+
+/* ---------- venster ---------- */
+var voorVenster=null;
+function sluitVenster(){ var v=document.getElementById('venster'); if(!v) return false; v.remove(); scherm.inert=balk.inert=false; if(voorVenster&&voorVenster.focus) voorVenster.focus(); return true; }
+function venster(ic,kop,tekst,later,ja,bijJa,bijLater){
+  sluitVenster(); voorVenster=document.activeElement;
+  var w=document.createElement('div'); w.id='venster'; w.className='sluier';
+  w.innerHTML='<div class="venster" role="dialog" aria-modal="true" aria-labelledby="v-kop"><span class="ic">'+I(ic)+'</span><h2 id="v-kop" tabindex="-1">'+esc(kop)+'</h2>'+(tekst?'<p>'+esc(tekst)+'</p>':'')+'<div class="knoppen">'+(later?'<button type="button" class="later">'+esc(later)+'</button>':'')+'<button type="button" class="knop ja">'+esc(ja||'Sluiten')+'</button></div></div>';
+  document.body.appendChild(w); scherm.inert=balk.inert=true;
+  w.querySelector('.ja').onclick=function(){ sluitVenster(); if(bijJa) bijJa(); };
+  if(later) w.querySelector('.later').onclick=function(){ sluitVenster(); if(bijLater) bijLater(); };
+  w.querySelector('h2').focus();
 }
 
-// ===== UITGAVES =====
-function renderUitgaves(){
-  var h='<div class="hd simple"><button class="back" onclick="goHome()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 5-7 7 7 7" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div><h1>Onze uitgaves</h1><div class="sub">Tastbaar om te bewaren en door te geven</div></div></div>';
-  h+='<div class="pad">';
-  h+=prodCard('tpg','The Perfect Goodbye','Nabestaandendossier','Een tastbaar dossier om al je wensen en gegevens samen vast te leggen voor je nabestaanden.',SITE+'/winkel/the-perfect-goodbye','Bestel het dossier');
-  h+=prodCard('ui','Uitvaart-Inside','Glossy magazine','Het magazine over afscheid en rouw, met verhalen, inspiratie en achtergrond uit de branche.',SITE+'/winkel/uitvaart-inside-5e','Bestel het magazine');
-  h+='<button class="row" onclick="openExt(\''+u('/winkel')+'\')"><span class="ic">'+I.uitgaves+'</span><span class="tx"><h3>Het verhaal achter onze uitgaves</h3><p>Hoe en waarom we ze maken</p></span><span class="ext">'+I.ext+'</span></button>';
-  h+='</div>';
-  document.getElementById('scr-uitgaves').innerHTML=h;
-}
-
-// ===== MENU =====
-function renderMenu(){
-  document.getElementById('menu-bf').innerHTML=BFLY;
-  var h='';
-  MENU.forEach(function(m){
-    var act;
-    if(m[0]==='home') act="goHome()";
-    else if(m[0]==='gids') act="openGids()";
-    else if(m[0]==='artikelen'||m[0]==='uitgaves') act="openScreen('"+m[0]+"')";
-    else act="openHub('"+m[0]+"')";
-    h+='<button class="mitem" onclick="closeMenu();'+act+'"><span class="ic">'+(I[m[2]]||I.over)+'</span>'+m[1]+'</button>';
+/* ---------- de balk schuift weg bij het lezen ---------- */
+var vorig=window.scrollY, bezig=false;
+window.addEventListener('scroll',function(){
+  if(bezig) return; bezig=true;
+  requestAnimationFrame(function(){
+    var y=window.scrollY, d=y-vorig;
+    if(Math.abs(d)>8){ wortel.classList.toggle('weg',d>0&&y>240&&nu.s!=='menu'&&innerHeight+y<wortel.scrollHeight-80); vorig=y; }
+    bezig=false;
   });
-  h+='<div class="menu-tools"><div class="mt-lbl">Tekstgrootte</div><div class="ts-opts">'
-    +'<button class="ts-btn" data-ts="1" onclick="setTextSize(1)" style="font-size:.9rem">A</button>'
-    +'<button class="ts-btn" data-ts="2" onclick="setTextSize(2)" style="font-size:1.1rem">A</button>'
-    +'<button class="ts-btn" data-ts="3" onclick="setTextSize(3)" style="font-size:1.35rem">A</button>'
-    +'</div></div>';
-  document.getElementById('menu-list').innerHTML=h;
-}
-window.openMenu=function(){ document.getElementById('ov').classList.add('on'); };
-window.closeMenu=function(){ document.getElementById('ov').classList.remove('on'); };
+},{passive:true});
 
-// ===== ROUTER =====
-function showScr(id, tab){
-  ['home','hub','gids','artikelen','uitgaves','calc','tool'].forEach(function(s){ document.getElementById('scr-'+s).classList.toggle('on', s===id); });
-  document.querySelectorAll('.nav-item').forEach(function(n){ n.classList.toggle('act', n.getAttribute('data-tab')===tab); });
-  var el=document.getElementById('scr-'+id); if(el) el.scrollTop=0;
-}
-window.goHome=function(){ showScr('home','home'); };
-window.openHub=function(key,mode){ renderHub(key); showScr('hub', mode==='tab'?key:tabFor(key)); };
-window.openGids=function(mode){ showScr('gids','gids'); };
-window.openScreen=function(id){ showScr(id, ''); };
-function tabFor(key){ return (['regelen','tools','kennis'].indexOf(key)>=0)?key:''; }
-
-// ===== IN-APP UITVAARTKOSTEN CALCULATOR (echte logica) =====
-var ccREG=[{id:'amsterdam',n:'Amsterdam',f:1.18},{id:'rotterdam',n:'Rotterdam',f:1.08},{id:'denhaag',n:'Den Haag',f:1.12},{id:'utrecht',n:'Utrecht',f:1.10},{id:'eindhoven',n:'Eindhoven',f:1.00},{id:'groningen',n:'Groningen',f:0.92},{id:'tilburg',n:'Tilburg',f:0.98},{id:'almere',n:'Almere',f:1.02},{id:'breda',n:'Breda',f:1.00},{id:'nijmegen',n:'Nijmegen',f:0.97},{id:'enschede',n:'Enschede',f:0.93},{id:'haarlem',n:'Haarlem',f:1.14},{id:'arnhem',n:'Arnhem',f:0.99},{id:'amersfoort',n:'Amersfoort',f:1.06},{id:'apeldoorn',n:'Apeldoorn',f:0.96},{id:'flevoland',n:'Flevoland',f:0.98},{id:'friesland',n:'Friesland',f:0.91},{id:'drenthe',n:'Drenthe',f:0.90},{id:'overijssel',n:'Overijssel',f:0.93},{id:'gelderland',n:'Gelderland',f:0.97},{id:'limburg',n:'Limburg',f:0.95},{id:'zeeland',n:'Zeeland',f:0.92},{id:'brabant',n:'Noord-Brabant',f:1.00},{id:'noord-holland',n:'Noord-Holland',f:1.10},{id:'zuid-holland',n:'Zuid-Holland',f:1.08}];
-var ccFIX={cremeren:{basis:{kist:900,locatie:800,eind:1200,sfeer:200,comm:300,ondernemer:1200},standaard:{kist:1500,locatie:1400,eind:1800,sfeer:450,comm:500,ondernemer:2000},uitgebreid:{kist:2500,locatie:2200,eind:2500,sfeer:1100,comm:800,ondernemer:2800}},begraven:{basis:{kist:1200,locatie:600,eind:3500,sfeer:200,comm:300,ondernemer:1300},standaard:{kist:1800,locatie:1100,eind:5000,sfeer:450,comm:500,ondernemer:1800},uitgebreid:{kist:3000,locatie:1800,eind:7000,sfeer:1100,comm:800,ondernemer:2200}},natuur:{basis:{kist:1100,locatie:400,eind:2300,sfeer:200,comm:300,ondernemer:1300},standaard:{kist:1500,locatie:600,eind:3800,sfeer:400,comm:500,ondernemer:1350},uitgebreid:{kist:2200,locatie:900,eind:4800,sfeer:800,comm:700,ondernemer:1500}}};
-var ccCAT={basis:12,standaard:18,uitgebreid:28};
-var ccEIND={cremeren:'Crematie',begraven:'Begraven incl. grafrechten',natuur:'Natuurgraf (eeuwig)'};
-var ccTN={cremeren:'crematie',begraven:'begrafenis',natuur:'natuurbegrafenis'};
-var ccNN={basis:'sobere',standaard:'standaard',uitgebreid:'uitgebreide'};
-var ccS={type:'cremeren',niveau:'standaard',regio:'eindhoven',gasten:75};
-function ccEuro(n){return '\u20ac'+Math.round(n).toLocaleString('nl-NL');}
-function ccGetR(id){for(var i=0;i<ccREG.length;i++)if(ccREG[i].id===id)return ccREG[i];return ccREG[4];}
-function ccUpdate(){
-  var fx=ccFIX[ccS.type][ccS.niveau], cpg=ccCAT[ccS.niveau], rf=ccGetR(ccS.regio).f;
-  var vast=(fx.kist+fx.locatie+fx.eind+fx.sfeer+fx.comm+fx.ondernemer)*rf;
-  var cater=cpg*ccS.gasten*rf, tot=vast+cater;
-  document.getElementById('cc-tot').textContent=ccEuro(tot);
-  document.getElementById('cc-sub').textContent=ccNN[ccS.niveau]+' '+ccTN[ccS.type]+' in '+ccGetR(ccS.regio).n;
-  document.getElementById('cc-vast').textContent=ccEuro(vast);
-  document.getElementById('cc-var').textContent=ccEuro(cater);
-  document.getElementById('cc-vsub').textContent=ccEuro(cpg)+' per gast \u00d7 '+ccS.gasten+' gasten';
-  document.getElementById('cc-laag').textContent=ccEuro(tot*0.75);
-  document.getElementById('cc-hoog').textContent=ccEuro(tot*1.4);
-  var v=[['Kist en vervoer',fx.kist*rf,0],['Aula of locatie ceremonie',fx.locatie*rf,0],[ccEIND[ccS.type],fx.eind*rf,0],['Bloemen, muziek, sfeer',fx.sfeer*rf,0],['Rouwkaarten en advertentie',fx.comm*rf,0],['Uitvaartondernemer',fx.ondernemer*rf,0],['Catering en condoleance',cater,1]];
-  var hh='';v.forEach(function(r){hh+='<div class="cc-rij"><span class="n">'+r[0]+(r[2]?' <span class="tag">VARIABEL</span>':'')+'</span><span class="w">'+ccEuro(r[1])+'</span></div>';});
-  hh+='<div class="cc-rij tot"><span class="n">Totaal</span><span class="w">'+ccEuro(tot)+'</span></div>';
-  document.getElementById('cc-verd').innerHTML=hh;
-}
-function renderCalc(){
-  var back='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 5-7 7 7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  var h='<div class="hd simple"><button class="back" onclick="openHub(\'tools\',\'tab\')">'+back+'</button><div><h1>Uitvaartkosten PRO+</h1><div class="sub">Snelle schatting \u00b7 25 regio\u0027s \u00b7 2026</div></div></div>';
-  h+='<div class="pad">';
-  h+='<div class="cc-step"><div class="cc-lbl"><span class="num">1</span>Type uitvaart</div><div class="cc-opts" id="cc-type">';
-  [['cremeren','\ud83d\udd25','Cremeren'],['begraven','\u26b0\ufe0f','Begraven'],['natuur','\ud83c\udf3f','Natuur']].forEach(function(o){h+='<button class="cc-opt'+(o[0]==='cremeren'?' act':'')+'" data-t="'+o[0]+'"><span class="ic">'+o[1]+'</span><div class="nm">'+o[2]+'</div></button>';});
-  h+='</div></div>';
-  h+='<div class="cc-step"><div class="cc-lbl"><span class="num">2</span>Niveau ceremonie</div><div class="cc-opts" id="cc-niv">';
-  [['basis','\ud83d\udce6','Basis'],['standaard','\ud83c\udfaf','Standaard'],['uitgebreid','\u2728','Uitgebreid']].forEach(function(o){h+='<button class="cc-opt'+(o[0]==='standaard'?' act':'')+'" data-n="'+o[0]+'"><span class="ic">'+o[1]+'</span><div class="nm">'+o[2]+'</div></button>';});
-  h+='</div></div>';
-  h+='<div class="cc-step"><div class="cc-lbl"><span class="num">3</span>Regio</div><select class="cc-sel" id="cc-regio"></select></div>';
-  h+='<div class="cc-step"><div class="cc-lbl"><span class="num">4</span>Aantal gasten</div><div class="cc-slid"><div class="top"><span>Genodigden</span><span class="v" id="cc-gv">75</span></div><input type="range" id="cc-g" min="10" max="300" step="5" value="75"></div></div>';
-  h+='<div class="cc-total"><div class="l">Geschatte totale kosten</div><div class="big" id="cc-tot">\u20ac0</div><div class="s" id="cc-sub">\u2014</div></div>';
-  h+='<div class="cc-dgrid"><div class="cc-db"><div class="l">Vaste kosten</div><div class="v" id="cc-vast">\u20ac0</div><div class="s">Onafhankelijk van gasten</div></div><div class="cc-db"><div class="l">Variabele kosten</div><div class="v" id="cc-var">\u20ac0</div><div class="s" id="cc-vsub">Catering per gast</div></div><div class="cc-db"><div class="l">Laag scenario</div><div class="v" id="cc-laag">\u20ac0</div><div class="s">Sober en basic</div></div><div class="cc-db"><div class="l">Hoog scenario</div><div class="v" id="cc-hoog">\u20ac0</div><div class="s">Uitgebreid en luxe</div></div></div>';
-  h+='<div class="cc-verd"><div class="cc-vt">Geschatte verdeling</div><div id="cc-verd"></div></div>';
-  h+='<a class="btn wide" href="'+u('/uitvaartkosten-calculator-pro')+'" target="_blank" rel="noopener" style="margin-top:14px">'+I.ext+' Open de volledige calculator</a>';
-  h+='<div class="foot">Indicatief, op basis van gemiddelde tarieven 2026.</div>';
-  h+='</div>';
-  document.getElementById('scr-calc').innerHTML=h;
-  var sel=document.getElementById('cc-regio');
-  ccREG.forEach(function(r){var o=document.createElement('option');o.value=r.id;o.textContent=r.n;if(r.id==='eindhoven')o.selected=true;sel.appendChild(o);});
-  document.getElementById('cc-type').addEventListener('click',function(e){var b=e.target.closest('.cc-opt');if(!b)return;ccS.type=b.getAttribute('data-t');this.querySelectorAll('.cc-opt').forEach(function(o){o.classList.toggle('act',o===b);});ccUpdate();});
-  document.getElementById('cc-niv').addEventListener('click',function(e){var b=e.target.closest('.cc-opt');if(!b)return;ccS.niveau=b.getAttribute('data-n');this.querySelectorAll('.cc-opt').forEach(function(o){o.classList.toggle('act',o===b);});ccUpdate();});
-  sel.addEventListener('change',function(){ccS.regio=this.value;ccUpdate();});
-  document.getElementById('cc-g').addEventListener('input',function(){ccS.gasten=parseInt(this.value,10);document.getElementById('cc-gv').textContent=ccS.gasten;ccUpdate();});
-  ccUpdate();
+/* ---------- vragen om een beoordeling ----------
+   Pas vanaf de derde dag dat iemand de app gebruikt. Nooit nadat iemand in dit bezoek een pagina heeft gelezen, en ook
+   niet als de laatst geopende pagina over rouw of verlies ging. */
+var ROUW=/rouw|verlies|verloren|overl[ie]|verdriet|gemis|afscheid|kinder|stervens|palliatie|artikelen\//i;
+function onthoudBezoek(url){ zet('uvp-laatste',url); try{ sessionStorage.setItem('uvp-gelezen','1'); }catch(e){} }
+function gelezen(){ try{ return sessionStorage.getItem('uvp-gelezen')==='1'; }catch(e){ return true; } }
+function vraagBeoordeling(){
+  if(!native()||lees('uvp-reviewed')) return;
+  var dag=new Date().toISOString().slice(0,10), n=parseInt(lees('uvp-dagen'),10)||0;
+  if(lees('uvp-dag')!==dag){ zet('uvp-dag',dag); zet('uvp-dagen',String(++n)); }
+  if(n<3||nu.s!=='start'||nu.o||gelezen()||ROUW.test(lees('uvp-laatste')||'')||document.getElementById('venster')) return;
+  var RA=window.Capacitor.Plugins&&Capacitor.Plugins.InAppReview;
+  if(RA&&RA.requestReview){ RA.requestReview(); zet('uvp-reviewed','1'); }
 }
 
-// ===== CARROUSEL NIEUWSTE ARTIKELEN =====
-var carI=0, carN=0, carTimer=null;
-window.carGo=function(i){
-  var t=document.getElementById('car-track'); if(!t||!carN)return;
-  carI=((i%carN)+carN)%carN;
-  t.style.transform='translateX(-'+(carI*100)+'%)';
-  var dots=document.querySelectorAll('.car-dot');
-  for(var k=0;k<dots.length;k++) dots[k].classList.toggle('act',k===carI);
-};
-function carBuild(list){
-  var track=document.getElementById('car-track'); if(!track||!list||!list.length)return;
-  carN=list.length;
-  var h='',dh='';
-  list.forEach(function(a,i){
-    var url=(a.s&&a.s.indexOf('http')===0)?a.s:SITE+(a.s||'');
-    var cat=a.c?'<span class="car-cat">'+a.c+'</span>':'';
-    var dat=a.d?'<div class="d">'+fmtDatum(a.d)+'</div>':'';
-    h+='<div class="car-slide" onclick="openExt(\''+url+'\')"><div class="car-imgwrap"><img class="car-img" src="'+a.i+'" alt="" loading="lazy" onerror="this.style.display=\'none\'"><div class="car-shade"></div>'+cat+'<div class="car-txt"><h3>'+a.t+'</h3>'+dat+'</div></div></div>';
-    dh+='<button class="car-dot'+(i===0?' act':'')+'" onclick="carGo('+i+')" aria-label="Artikel '+(i+1)+'"></button>';
-  });
-  track.innerHTML=h; track.style.transform='translateX(0)'; carI=0;
-  var dots=document.getElementById('car-dots'); if(dots) dots.innerHTML=dh;
-  if(carTimer) clearInterval(carTimer);
-  carTimer=setInterval(function(){ carGo(carI+1); },5000);
-}
-function renderGoedOmTeWeten(list){
-  var blok=document.getElementById('gtw-blok'), box=document.getElementById('gtw'); if(!blok||!box) return;
-  if(!list||!list.length){ blok.style.display='none'; return; }
-  var h='';
-  list.forEach(function(a){
-    var url=(a.s&&a.s.indexOf('http')===0)?a.s:SITE+(a.s||'');
-    var img=String(a.i||'').replace(/["'()\\<>\s]/g,'');
-    h+='<a class="artcard" onclick="openExt(\''+url+'\')"><div class="img" style="background-image:url(\''+img+'\')"></div><div class="c"><h3>'+escH(a.t)+'</h3></div></a>';
-  });
-  box.innerHTML=h; blok.style.display='';
-}
-function verwerkFeed(j){
-  ARTS=j;
-  carBuild(alsNieuws(j));
-  renderGoedOmTeWeten(alsEvergreen(j));
-  renderArtikelen();
-}
-function renderCarousel(){
-  carBuild(alsNieuws(ARTS));
-  var c=document.getElementById('carousel');
-  if(c){
-    c.addEventListener('mouseenter',function(){ if(carTimer){clearInterval(carTimer); carTimer=null;} });
-    c.addEventListener('mouseleave',function(){ if(!carTimer) carTimer=setInterval(function(){ carGo(carI+1); },5000); });
-  }
-  // automatische verversing: haal de actuele lijst op van hetzelfde domein
-  haalFeed();
-}
-var FEED_KEY='uvp-feed';
-var FEED_BRONNEN=['https://uitvaart-platform.nl/artikelen-feed.json','https://uitvaart-platform.app/articles.json'];
-function haalFeed(){
-  // 1. meteen de laatst bekende lijst tonen (ook zonder internet)
-  var c=null; try{ c=JSON.parse(localStorage.getItem(FEED_KEY)||'null'); }catch(e){}
-  verwerkFeed((c&&c.length)?c:ARTS);
-  // 2. daarna de actuele lijst ophalen, bron voor bron
-  var i=0;
-  function volgende(){
-    if(i>=FEED_BRONNEN.length) return;
-    var url=FEED_BRONNEN[i++]+(FEED_BRONNEN[i-1].indexOf('?')<0?'?':'&')+'t='+Date.now();
-    try{
-      fetch(url).then(function(r){ return r.ok?r.json():null; }).then(function(j){
-        if(j&&j.length&&j[0]&&j[0].t){ verwerkFeed(j); try{ localStorage.setItem(FEED_KEY,JSON.stringify(j)); }catch(e){} }
-        else volgende();
-      }).catch(volgende);
-    }catch(e){ volgende(); }
-  }
-  volgende();
-  // opnieuw ophalen als de app weer naar voren komt
-  if(!window.__feedVis){ window.__feedVis=1; document.addEventListener('visibilitychange',function(){ if(!document.hidden){ i=0; volgende(); } }); }
-}
-
-// ===== APP-MODUS DETECTIE =====
-// Schakelt de schermvullende app-weergave in (i.p.v. de telefoon-maquette)
-// zodra de app als echte app draait: native (Capacitor), als geinstalleerde
-// PWA, of op een aanraakscherm zoals de iPad. Een gewone desktopbrowser
-// houdt de maquette-preview.
-function setAppMode(){
-  try{
-    var nativeApp = !!(window.Capacitor && (typeof window.Capacitor.isNativePlatform==='function' ? window.Capacitor.isNativePlatform() : window.Capacitor.isNative));
-    var mm = window.matchMedia || function(){return {matches:false};};
-    var standalone = mm('(display-mode: standalone)').matches || mm('(display-mode: fullscreen)').matches || window.navigator.standalone === true;
-    var coarse = mm('(pointer: coarse)').matches;
-    if(nativeApp || standalone || coarse){ document.body.classList.add('app'); }
-    if(nativeApp){ document.body.classList.add('native'); }
-  }catch(e){}
-}
-setAppMode();
-window.addEventListener('load', setAppMode);
-document.addEventListener('deviceready', setAppMode, {once:true});
-
-// ===== TEKSTGROOTTE (toegankelijkheid, fijn voor groter lezen) =====
-function applyTextSize(lvl){
-  lvl=parseInt(lvl,10)||1;
-  var px = lvl===3?20 : lvl===2?18 : 16;
-  document.documentElement.style.fontSize = px+'px';
-  try{ localStorage.setItem('uvp-textsize', String(lvl)); }catch(e){}
-  var btns=document.querySelectorAll('.ts-btn');
-  for(var i=0;i<btns.length;i++){ btns[i].classList.toggle('act', btns[i].getAttribute('data-ts')===String(lvl)); }
-}
-window.setTextSize=function(l){ applyTextSize(l); };
-function initTextSize(){ var s=1; try{ s=parseInt(localStorage.getItem('uvp-textsize'),10)||1; }catch(e){} applyTextSize(s); }
-
-// ===== BEOORDELING VRAGEN (alleen in de native app, op een goed moment) =====
-function maybeAskReview(){
-  try{
-    var native = window.Capacitor && (typeof Capacitor.isNativePlatform==='function' ? Capacitor.isNativePlatform() : Capacitor.isNative);
-    if(!native || localStorage.getItem('uvp-reviewed')) return;
-    var n=(parseInt(localStorage.getItem('uvp-opens'),10)||0)+1;
-    localStorage.setItem('uvp-opens', String(n));
-    if(n>=3){
-      var RA = Capacitor.Plugins && Capacitor.Plugins.InAppReview;
-      if(RA && RA.requestReview){ RA.requestReview(); localStorage.setItem('uvp-reviewed','1'); }
-    }
-  }catch(e){}
-}
-
-// init
-renderHome(); renderGids(); renderArtikelen(); renderUitgaves(); renderMenu(); renderCalc(); renderCarousel();
-initTextSize();
-setTimeout(maybeAskReview, 4000);
-function tick(){var d=new Date();document.getElementById('clock').textContent=d.getHours()+':'+('0'+d.getMinutes()).slice(-2);}
-tick(); setInterval(tick,10000);
+/* ---------- starten ---------- */
+window.upApp={native:native,isApp:isApp,lees:lees,zet:zet,zeg:zeg,venster:venster,scherm:function(){ return nu.s; }};
+if('scrollRestoration' in history) history.scrollRestoration='manual';
+pasTekst();
+var vanSite=uitHash(); if(vanSite){ try{ sessionStorage.setItem('uvp-gelezen','1'); }catch(e){} }
+toon(vanSite||history.state,1);
+haalFeed();
+setTimeout(vraagBeoordeling,8000);
 })();
 </script>
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script>
 <script>
-/* ===== Pushmeldingen — Uitvaart-Platform (zelf-gehost via Cloudflare) ===== */
+/* Meldingen, via onze eigen verzendserver. Sleutel en adressen niet wijzigen: bestaande aanmeldingen hangen eraan. */
 (function(){
-  var PUSH_API = "https://uitvaart-push.weathered-dust-cab6.workers.dev";
-  var VAPID_PUBLIC = "BAyH-lydIq_j0Pef5dAUF2-axPqZkgfVS2EiZbm-dNVOtEe9i1g7X1hAs81FkrQM5KkjJQoEkgFFysSTN-0JGBM";
+"use strict";
+var PUSH_API="https://uitvaart-push.weathered-dust-cab6.workers.dev";
+var VAPID_PUBLIC="BAyH-lydIq_j0Pef5dAUF2-axPqZkgfVS2EiZbm-dNVOtEe9i1g7X1hAs81FkrQM5KkjJQoEkgFFysSTN-0JGBM";
+var A=window.upApp, lees=A.lees, zet=A.zet, uitWens=false, geblokkeerd=false;
+function PN(){ return (window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.PushNotifications)||null; }
+function webKan(){ return ('serviceWorker' in navigator)&&('PushManager' in window)&&('Notification' in window); }
+function kan(){ return A.native()?!!PN():webKan(); }
+function sleutel(b){ b=(b+'==='.slice((b.length+3)%4)).replace(/-/g,'+').replace(/_/g,'/'); var r=atob(b), a=new Uint8Array(r.length); for(var i=0;i<r.length;i++) a[i]=r.charCodeAt(i); return a; }
+function stuur(pad,inhoud){ return fetch(PUSH_API+pad,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(inhoud)}).then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r; }); }
+function webSub(){ return navigator.serviceWorker.ready.then(function(r){ return r.pushManager.getSubscription(); }); }
 
-  function urlB64ToUint8(base64){
-    var pad = '='.repeat((4 - base64.length % 4) % 4);
-    var b64 = (base64 + pad).replace(/-/g,'+').replace(/_/g,'/');
-    var raw = atob(b64), arr = new Uint8Array(raw.length);
-    for (var i=0;i<raw.length;i++) arr[i] = raw.charCodeAt(i);
-    return arr;
+/* staat: 'aan', 'uit' of 'dicht' (geblokkeerd in de instellingen van de telefoon) */
+function staat(){
+  if(A.native()){
+    var pn=PN(), aan=lees('uvp-native-push')==='1';
+    if(!pn||!pn.checkPermissions) return Promise.resolve(aan?'aan':'uit');
+    return pn.checkPermissions().then(function(r){ return r.receive==='denied'?'dicht':(aan&&r.receive==='granted'?'aan':'uit'); }).catch(function(){ return aan?'aan':'uit'; });
   }
-  function isNative(){ return !!(window.Capacitor && (typeof Capacitor.isNativePlatform==='function' ? Capacitor.isNativePlatform() : Capacitor.isNative)); }
-  function PN(){ return (window.Capacitor && Capacitor.Plugins && Capacitor.Plugins.PushNotifications) || null; }
-  function supported(){
-    return ('serviceWorker' in navigator) && ('PushManager' in window) && ('Notification' in window);
+  if(Notification.permission==='denied') return Promise.resolve('dicht');
+  if(Notification.permission!=='granted') return Promise.resolve('uit');
+  return webSub().then(function(s){ return s?'aan':'uit'; });
+}
+function teken(s,hulp){
+  var rij=document.getElementById('meld-rij'); if(!rij) return;
+  rij.hidden=!kan(); if(!kan()) return;
+  document.getElementById('meld-knop').setAttribute('aria-checked',String(s==='aan'));
+  var h=document.getElementById('meld-hulp'); h.textContent=hulp||(s==='dicht'?'Meldingen staan uit in de instellingen van je telefoon. Zet ze daar aan voor deze app.':''); h.hidden=!h.textContent;
+}
+function toon(){ if(kan()) staat().then(function(s){ teken(s); }); else teken('uit'); }
+function mislukt(e){ console.log('meldingen',e); staat().then(function(s){ teken(s,'Dat lukte niet. Controleer je internet en probeer het opnieuw.'); }); }
+
+function aanzetten(){
+  if(A.native()){
+    uitWens=false;
+    return PN().requestPermissions().then(function(r){ if(r&&r.receive==='granted') return PN().register(); toon(); }).catch(mislukt);
   }
-  // ---- web / Android (web-push via service worker) ----
-  function refreshLabelWeb(){
-    var b = document.getElementById('push-btn'); if(!b) return;
-    if(!supported()){ b.textContent='\uD83D\uDD14 Meldingen niet beschikbaar'; b.disabled=true; return; }
-    if(Notification.permission === 'denied'){ b.textContent='\uD83D\uDD15 Meldingen geblokkeerd'; return; }
-    if(Notification.permission === 'granted'){
-      navigator.serviceWorker.ready.then(function(reg){
-        reg.pushManager.getSubscription().then(function(sub){
-          b.textContent = sub ? '\uD83D\uDD14 Meldingen staan aan' : '\uD83D\uDD14 Meldingen ontvangen';
-        });
-      });
-    } else { b.textContent='\uD83D\uDD14 Meldingen ontvangen'; }
+  return Notification.requestPermission().then(function(p){
+    if(p!=='granted'){ toon(); return; }
+    return navigator.serviceWorker.ready.then(function(r){ return r.pushManager.getSubscription().then(function(s){ return s||r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:sleutel(VAPID_PUBLIC)}); }); })
+      .then(function(s){ return stuur('/subscribe',s).catch(function(e){ return s.unsubscribe().then(function(){ throw e; }); }); })
+      .then(function(){ toon(); A.zeg('Meldingen staan aan'); });
+  }).catch(mislukt);
+}
+function klaarUit(){ zet('uvp-native-push','0'); uitWens=false; toon(); A.zeg('Meldingen staan uit'); }
+function uitzetten(){
+  zet(VRAAG,'9999999999999');
+  if(A.native()){
+    var t=lees('uvp-native-token');
+    /* wie zich met een oudere versie aanmeldde: eerst de code opvragen, daarna afmelden */
+    if(!t){ uitWens=true; return PN().register().catch(mislukt); }
+    return stuur('/unsubscribe-native',{token:t}).then(function(){ zet('uvp-native-token',''); klaarUit(); }).catch(mislukt);
   }
-  function togglePushWeb(){
-    if(!supported()) return;
-    Notification.requestPermission().then(function(perm){
-      if(perm !== 'granted'){ refreshLabelWeb(); return; }
-      navigator.serviceWorker.ready.then(function(reg){
-        reg.pushManager.getSubscription()
-          .then(function(existing){ return existing || reg.pushManager.subscribe({ userVisibleOnly:true, applicationServerKey: urlB64ToUint8(VAPID_PUBLIC) }); })
-          .then(function(sub){ return fetch(PUSH_API + '/subscribe', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(sub) }); })
-          .then(function(){ refreshLabelWeb(); })
-          .catch(function(err){ console.log('push-aanmelding mislukt', err); });
-      });
-    });
-  }
-  // ---- iOS / Android native (APNs / FCM via Capacitor) ----
-  var nativeReady=false;
-  function refreshLabelNative(){
-    var b=document.getElementById('push-btn'); if(!b) return;
-    var on=false; try{ on=localStorage.getItem('uvp-native-push')==='1'; }catch(e){}
-    b.textContent = on ? '\uD83D\uDD14 Meldingen staan aan' : '\uD83D\uDD14 Meldingen ontvangen';
-  }
-  function nativeInit(){
-    var pn=PN(); if(!pn || nativeReady) return; nativeReady=true;
-    pn.addListener('registration', function(token){
-      try{ localStorage.setItem('uvp-native-push','1'); }catch(e){}
-      fetch(PUSH_API + '/subscribe-native', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ token: token && token.value, platform: (window.Capacitor && Capacitor.getPlatform && Capacitor.getPlatform()) || 'ios' }) }).catch(function(){});
-      refreshLabelNative();
-    });
-    pn.addListener('registrationError', function(err){ console.log('push registratie-fout', err); });
-    // tik op een melding -> open het juiste artikel (deep-link via data.url)
-    pn.addListener('pushNotificationActionPerformed', function(action){
-      var data = action && action.notification && action.notification.data;
-      var url = data && (data.url || data.link);
-      if(url && (''+url).indexOf('http')===0){ try{ window.openExt(url); }catch(e){} }
-    });
-  }
-  function togglePushNative(){
-    var pn=PN(); if(!pn) return;
-    pn.requestPermissions().then(function(res){
-      if(res && res.receive === 'granted'){ pn.register(); }
-      else { refreshLabelNative(); }
-    }).catch(function(err){ console.log('push permissie-fout', err); });
-  }
-  // ---- gedeeld ----
-  function refreshLabel(){ if(isNative()) refreshLabelNative(); else refreshLabelWeb(); }
-  function togglePush(){ if(isNative()) togglePushNative(); else togglePushWeb(); }
-  function injectButton(){
-    var panel = document.querySelector('.ov .panel');
-    if(!panel || document.getElementById('push-optin')) return;
-    var wrap = document.createElement('div');
-    wrap.id = 'push-optin';
-    wrap.style.cssText = 'padding:12px 0 4px;margin-top:8px;border-top:1px solid rgba(0,0,0,.08)';
-    var btn = document.createElement('button');
-    btn.id = 'push-btn'; btn.className = 'mitem'; btn.style.width = '100%';
-    btn.onclick = togglePush;
-    wrap.appendChild(btn); panel.appendChild(wrap);
-    refreshLabel();
-  }
-  // ---- Automatische pushvraag (eigen kaart, daarna pas de systeemvraag) ----
-  var VRAAG_KEY='uvp-push-vraag';           // tijdstip waarop we het weer mogen vragen
-  var LATER_DAGEN=7;
-  function magVragen(){ try{ var t=parseInt(localStorage.getItem(VRAAG_KEY)||'0',10); return !t || Date.now()>=t; }catch(e){ return true; } }
-  function zetLater(){ try{ localStorage.setItem(VRAAG_KEY, String(Date.now()+LATER_DAGEN*864e5)); }catch(e){} }
-  function zetNooitMeer(){ try{ localStorage.setItem(VRAAG_KEY, '9999999999999'); }catch(e){} }
-  function moetVragen(){
-    if(!magVragen()) return Promise.resolve(false);
-    if(isNative()){
-      var pn=PN(); if(!pn || !pn.checkPermissions) return Promise.resolve(false);
-      return pn.checkPermissions().then(function(r){ return !!(r && r.receive!=='granted' && r.receive!=='denied'); }).catch(function(){ return false; });
-    }
-    if(!supported()) return Promise.resolve(false);
-    if(!document.body.classList.contains('app')) return Promise.resolve(false); // niet in de desktop-preview
-    if(Notification.permission==='default') return Promise.resolve(true);
-    // Android-app: daar staat de toestemming vaak al op 'granted' (Android 12 en ouder, of al
-    // gegeven in de systeemvraag), maar is er nog geen aanmelding bij de push-server.
-    // Dan ook het kaartje tonen; "Ja, graag" meldt direct aan zonder extra systeemvraag.
-    if(Notification.permission==='granted'){
-      return new Promise(function(klaar){
-        var t=setTimeout(function(){ klaar(false); }, 4000);
-        navigator.serviceWorker.ready.then(function(reg){ return reg.pushManager.getSubscription(); })
-          .then(function(sub){ clearTimeout(t); klaar(!sub); })
-          .catch(function(){ clearTimeout(t); klaar(false); });
-      });
-    }
-    return Promise.resolve(false);
-  }
-  function toonPushKaart(){
-    if(document.getElementById('push-kaart')) return;
-    var w=document.createElement('div'); w.id='push-kaart';
-    w.setAttribute('role','dialog'); w.setAttribute('aria-label','Meldingen ontvangen');
-    w.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:200;padding:16px 16px calc(16px + env(safe-area-inset-bottom));background:rgba(30,10,28,.35);display:flex;justify-content:center';
-    w.innerHTML='<div style="background:#faf7f2;border-radius:20px;box-shadow:0 12px 40px rgba(0,0,0,.25);padding:22px 20px 18px;max-width:420px;width:100%;font-family:inherit">'
-      +'<div style="font-size:1.6rem;line-height:1;margin-bottom:10px">\uD83D\uDD14</div>'
-      +'<p style="font-size:1rem;font-weight:600;color:#4a1942;line-height:1.4;margin:0 0 16px">Wil je op de hoogte blijven van nieuwe artikelen en tips?</p>'
-      +'<div style="display:flex;gap:10px">'
-      +'<button id="push-later" style="flex:1;border:1px solid #d9cdd6;border-radius:12px;padding:13px;background:#fff;color:#4a1942;font:inherit;font-weight:500;font-size:.95rem">Later</button>'
-      +'<button id="push-ja" style="flex:1;border:0;border-radius:12px;padding:13px;background:#e8834a;color:#fff;box-shadow:0 4px 14px rgba(232,131,74,.35);font:inherit;font-weight:600;font-size:.95rem">Ja, graag</button>'
-      +'</div></div>';
-    document.body.appendChild(w);
-    function sluit(){ var k=document.getElementById('push-kaart'); if(k) k.remove(); }
-    document.getElementById('push-ja').onclick=function(){ zetNooitMeer(); sluit(); togglePush(); };
-    document.getElementById('push-later').onclick=function(){ zetLater(); sluit(); };
-  }
-  function planPushVraag(){
-    setTimeout(function(){ moetVragen().then(function(ja){ if(ja) toonPushKaart(); }); }, 2500);
-  }
-  function boot(){ if(isNative()) nativeInit(); injectButton(); planPushVraag(); }
-  window.addEventListener('load', function(){ setTimeout(boot, 400); });
-  document.addEventListener('deviceready', function(){ if(isNative()) nativeInit(); }, {once:true});
+  return webSub().then(function(s){ if(!s) return; return stuur('/unsubscribe',{endpoint:s.endpoint}).then(function(){ return s.unsubscribe(); }); }).then(function(){ toon(); A.zeg('Meldingen staan uit'); }).catch(mislukt);
+}
+document.addEventListener('click',function(e){
+  if(!(e.target.closest&&e.target.closest('#meld-knop'))) return;
+  staat().then(function(s){ if(s==='aan') uitzetten(); else if(s==='dicht') teken('dicht'); else aanzetten(); });
+});
+
+var klaar=false;
+function nativeStart(){
+  var pn=PN(); if(!pn||klaar) return; klaar=true;
+  pn.addListener('registration',function(t){
+    var code=t&&t.value; if(!code) return;
+    if(uitWens){ stuur('/unsubscribe-native',{token:code}).then(klaarUit).catch(mislukt); return; }
+    if(lees('uvp-native-token')===code&&lees('uvp-native-push')==='1'){ toon(); return; }
+    stuur('/subscribe-native',{token:code,platform:(Capacitor.getPlatform&&Capacitor.getPlatform())||'ios'}).then(function(){ zet('uvp-native-token',code); zet('uvp-native-push','1'); toon(); A.zeg('Meldingen staan aan'); }).catch(mislukt);
+  });
+  pn.addListener('registrationError',mislukt);
+  pn.addListener('pushNotificationActionPerformed',function(a){
+    var d=a&&a.notification&&a.notification.data, url=d&&(d.url||d.link);
+    if(url&&/^https?:/.test(url)) window.openExt(url);
+  });
+  /* de code van een toestel kan wijzigen: ververs hem voor wie meldingen aan heeft staan */
+  if(lees('uvp-native-push')==='1'&&pn.checkPermissions) pn.checkPermissions().then(function(r){ if(r.receive==='granted') pn.register(); }).catch(function(){});
+}
+
+/* de eigen vraag, daarna pas die van de telefoon */
+var VRAAG='uvp-push-vraag';
+function vraag(){
+  if(!kan()||!A.isApp()||A.scherm()!=='start'||document.getElementById('venster')) return;
+  if(Date.now()<(parseInt(lees(VRAAG),10)||0)||lees('uvp-native-push')==='0') return;
+  staat().then(function(s){
+    if(s!=='uit') return;
+    A.venster('bell','Wil je op de hoogte blijven van nieuwe artikelen en tips?','','Later','Ja, graag',function(){ zet(VRAAG,'9999999999999'); aanzetten(); },function(){ zet(VRAAG,String(Date.now()+7*864e5)); });
+  });
+}
+window.upMeldingen={toon:toon};
+window.addEventListener('load',function(){ setTimeout(function(){ if(A.native()) nativeStart(); toon(); },400); setTimeout(vraag,3000); });
+document.addEventListener('visibilitychange',function(){ if(!document.hidden) toon(); });
 })();
 </script>
-
 </body>
 </html>

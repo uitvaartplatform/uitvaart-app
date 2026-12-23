@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Pushmelding versturen · Uitvaart-Platform</title>
+<title>Pushmelding versturen · Uitvaart-Platform.nl</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --plum:#4a1942; --plum2:#6C3D5C; --orange:#e8834a; --orange2:#c8622a;
+    --plum:#4a1942; --plum2:#6C3D5C; --orange:#e8834a; --orange2:#e8834a;
     --cream:#faf7f2; --cream2:#f3ece2; --ink:#2c1428; --muted:#8c7f88;
     --line:#ece2ec; --soft:#f6eef4; --ok:#3c7a52; --okbg:#eaf3ec; --err:#b23a48; --errbg:#fbecee;
     --sans:'Poppins',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
@@ -45,9 +45,9 @@
   .notif .nt .nb{font-size:.86rem;color:#5a4a55;margin-top:2px;word-wrap:break-word}
   .notif .nt .na{font-size:.72rem;color:var(--muted);margin-top:5px}
   .btn{width:100%;font-family:var(--sans);font-weight:600;font-size:1.02rem;color:#fff;cursor:pointer;
-    background:linear-gradient(135deg,var(--orange),var(--orange2));border:none;border-radius:26px;padding:15px;
-    box-shadow:0 8px 20px rgba(200,98,42,.28);transition:transform .12s,box-shadow .12s}
-  .btn:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(200,98,42,.34)}
+    background:var(--orange);border:none;border-radius:26px;padding:15px;
+    box-shadow:0 8px 20px rgba(232,131,74,.28);transition:transform .12s,box-shadow .12s}
+  .btn:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(232,131,74,.34)}
   .btn:active{transform:translateY(0)}
   .btn:disabled{opacity:.55;cursor:default;transform:none;box-shadow:none}
   .msg{border-radius:13px;padding:14px 16px;font-size:.9rem;margin-top:16px;display:none}
@@ -68,7 +68,7 @@
 
   <header class="head">
     <h1>Pushmelding versturen</h1>
-    <p>In één keer naar iedereen — iPhone, iPad, Android én browser</p>
+    <p>In één keer naar iedereen: iPhone, iPad, Android én browser</p>
   </header>
 
   <div class="rules">
@@ -82,15 +82,15 @@
   </div>
 
   <div class="card">
-    <label for="titel">Titel <span class="hint">— kort en duidelijk (max ~40 tekens)</span></label>
-    <input type="text" id="titel" maxlength="60" placeholder="Bijv. Nieuw artikel op Uitvaart-Platform" oninput="upd()">
+    <label for="titel">Titel <span class="hint">kort en duidelijk (max ~40 tekens)</span></label>
+    <input type="text" id="titel" maxlength="60" placeholder="Bijv. Nieuw artikel op Uitvaart-Platform.nl" oninput="upd()">
     <div class="count"><span id="ct">0</span>/60</div>
 
-    <label for="bericht">Bericht <span class="hint">— één of twee zinnen</span></label>
+    <label for="bericht">Bericht <span class="hint">één of twee zinnen</span></label>
     <textarea id="bericht" maxlength="160" placeholder="Bijv. Lees waarom een rouwauto drie strepen op de vlag heeft." oninput="upd()"></textarea>
     <div class="count"><span id="cb">0</span>/160</div>
 
-    <label for="link">Link <span class="hint">— optioneel; opent bij een tik op de melding</span></label>
+    <label for="link">Link <span class="hint">optioneel; opent bij een tik op de melding</span></label>
     <input type="url" id="link" placeholder="https://uitvaart-platform.nl/artikelen/..." oninput="upd()">
 
     <div class="preview-label">Zo ziet het er ongeveer uit</div>
@@ -111,7 +111,7 @@
     <div class="msg" id="msg"></div>
   </div>
 
-  <footer>Uitvaart-Platform · interne verzendpagina · niet delen buiten de redactie</footer>
+  <footer>Uitvaart-Platform.nl · interne verzendpagina · niet delen buiten de redactie</footer>
 </div>
 
 <script>
@@ -125,7 +125,7 @@
     document.getElementById('pvh').textContent=t||'Titel van je melding';
     document.getElementById('pvb').textContent=b||'Hier komt je bericht te staan.';
     var a=document.getElementById('pva');
-    if(l){ a.style.display='block'; a.textContent='🔗 '+l; } else { a.style.display='none'; }
+    if(l){ a.style.display='block'; a.textContent=l; } else { a.style.display='none'; }
   }
   function show(type, html){
     var m=document.getElementById('msg');
