@@ -1,5 +1,21 @@
 [
   {
+    "t": "Worden overledenen altijd apart gecremeerd?",
+    "s": "https://uitvaart-platform.nl/artikelen/worden-overledenen-altijd-apart-gecremeerd",
+    "i": "https://uitvaart-platform.nl/foto/artikelen/786f38d536173292fe3eb8ab.webp",
+    "c": "",
+    "d": "2027-01-01",
+    "type": "nieuws"
+  },
+  {
+    "t": "Een nieuw jaar na het verlies van een dierbare",
+    "s": "https://uitvaart-platform.nl/artikelen/een-nieuw-jaar-na-het-verlies-van-een-dierbare",
+    "i": "https://uitvaart-platform.nl/foto/artikelen/f61bd3854f7434e5fd44b83d.webp",
+    "c": "",
+    "d": "2027-01-01",
+    "type": "evergreen"
+  },
+  {
     "t": "Babykistje op begraafplaats blijkt pop te bevatten",
     "s": "https://uitvaart-platform.nl/artikelen/babykistje-op-begraafplaats-blijkt-pop-te-bevatten",
     "i": "https://uitvaart-platform.nl/foto/artikelen/1723962367a6ccb787ac1dc8.webp",
@@ -72,14 +88,6 @@
     "type": "nieuws"
   },
   {
-    "t": "Dronten legt regels vast voor grafvondsten",
-    "s": "https://uitvaart-platform.nl/artikelen/dronten-legt-regels-vast-voor-grafvondsten",
-    "i": "https://uitvaart-platform.nl/foto/artikelen/36b54860b27d44d23829868e.webp",
-    "c": "",
-    "d": "2026-12-27",
-    "type": "nieuws"
-  },
-  {
     "t": "Zoetwatervis maakt botten eeuwen ouder",
     "s": "https://uitvaart-platform.nl/artikelen/zoetwatervis-maakt-botten-eeuwen-ouder",
     "i": "https://uitvaart-platform.nl/foto/artikelen/d78791309a524105a68c8477.webp",
@@ -117,14 +125,6 @@
     "i": "https://uitvaart-platform.nl/foto/artikelen/d54985085d82f4244fe0c15f.webp",
     "c": "",
     "d": "2026-12-10",
-    "type": "evergreen"
-  },
-  {
-    "t": "Is het graf van Alexander de Grote eindelijk gevonden?",
-    "s": "https://uitvaart-platform.nl/artikelen/is-het-graf-van-alexander-de-grote-eindelijk-gevonden",
-    "i": "https://uitvaart-platform.nl/foto/artikelen/fa0ffc23be655cb677b2e180.webp",
-    "c": "",
-    "d": "2026-12-07",
     "type": "evergreen"
   }
 ]
